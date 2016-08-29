@@ -1,6 +1,6 @@
 Shrine requires you to define and call background jobs directly, which means you can integrate Shrine with any backgrounding library:
 
-* [ActiveJob](#active-job)
+* [ActiveJob](#activejob)
 * [Sidekiq](#sidekiq)
 * [DelayedJob](#delayedjob)
 * [Resque](#resque)
