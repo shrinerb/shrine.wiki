@@ -6,6 +6,6 @@ In the meanwhile, you can make Shrine's [upload endpoint](http://shrinerb.com/rd
 
 ```rb
 plugin :direct_upload, rack_response: -> (uploaded_file, request) do
-  [200, {"Content-Type" => "application/json"}, [uploaded_file.data.merge(success: true).to_json]]
+  [200, {"Content-Type" => "application/json"}, [{success: true, uploaded_file: uploaded_file.data}.to_json]]
 end
 ```
