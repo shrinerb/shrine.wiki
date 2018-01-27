@@ -62,14 +62,14 @@ Shrine::Attacher.promote { |data| Delayed::Job.enqueue PromoteJob.new(data) }
 Shrine::Attacher.delete { |data| Delayed::Job.enqueue DeleteJob.new(data) }
 ```
 ```rb
-PromoteJob = Struct.new(:data)
+PromoteJob = Struct.new(:data) do
   def perform
     Shrine::Attacher.promote(data)
   end
 end
 ```
 ```rb
-DeleteJob = Struct.new(:data)
+DeleteJob = Struct.new(:data) do
   def perform
     Shrine::Attacher.delete(data)
   end
