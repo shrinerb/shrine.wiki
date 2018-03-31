@@ -2,4 +2,4 @@ This wiki is a collection of tips for integrating some 3rd party libraries with 
 
 * [[Backgrounding libraries]]
 * [[FineUploader]]
-* [[Image \& Video processing 3rd party services]]
+* [[Image && Video processing 3rd party services]]
