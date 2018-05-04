@@ -1,5 +1,3 @@
-# Adding Direct S3 Uploads to a Roda & Sequel App with Shrine
-
 ## AWS S3 setup
 
 You'll need to create an AWS S3 bucket, which is where the uploads will be
