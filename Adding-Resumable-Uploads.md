@@ -1,5 +1,5 @@
 In this walkthrough we will be adding [resumable uploads][tus] to a Roda & Sequel app,
-which is suitable when dealing with large files (e.g. videos). We will create a separate
+which are suitable when dealing with large files (e.g. videos). We will create a separate
 abstract uploader that will handle files uploaded to the [resumable endpoint][tus-ruby-server],
 so that if you're uploading other smaller files they can still use the regular workflow.
 Uploads will be stored on AWS S3 to make it automatically work on Heroku.
