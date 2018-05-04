@@ -110,6 +110,7 @@ fileMD5(file).then(function (hash) {
 
 [spark-md5]: https://github.com/satazor/js-spark-md5
 [chunked-file-reader]: https://github.com/kamichidu/js-chunked-file-reader
+[unpkg]: https://unpkg.com/
 [AWS S3]: https://shrinerb.com/rdoc/classes/Shrine/Storage/S3.html
 [Google Cloud]: https://github.com/renchap/shrine-google_cloud_storage
 [Uppy]: https://uppy.io
