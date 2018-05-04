@@ -1,0 +1,260 @@
+# Adding Direct S3 Uploads to a Roda & Sequel App with Shrine
+
+## AWS S3 setup
+
+You'll need to create an AWS S3 bucket, which is where the uploads will be
+stored. See [this walkthrough][bucket creation] on how to do that.
+
+Next you'll need to configure CORS for that bucket, so that it accepts uploads
+directly from the browser. To add the simplest (and the most permissible) CORS
+configuration, install the aws-sdk-s3 gem and run this script:
+
+```rb
+require "aws-sdk-s3"
+
+client = Aws::S3::Client.new(
+  access_key_id:     "<YOUR KEY>",
+  secret_access_key: "<YOUR SECRET>",
+  region:            "<REGION>",
+)
+
+client.put_bucket_cors(
+  bucket: "<YOUR BUCKET>",
+  cors_configuration: {
+    cors_rules: [{
+      allowed_headers: ["Authorization", "Content-Type", "Origin"],
+      allowed_methods: ["GET", "POST", "PUT"],
+      allowed_origins: ["*"],
+      max_age_seconds: 3000,
+    }]
+  }
+)
+```
+
+## Installation
+
+Add Shrine and aws-sdk-s3 to the Gemfile:
+
+```rb
+# Gemfile
+
+gem "shrine", "~> 2.11"
+gem "aws-sdk-s3", "~> 1.2"
+```
+
+## Configuration
+
+Create an initializer that will be loaded when your app boots, and replace
+placeholders with the actual credentials of your S3 bucket.
+
+```rb
+# config/shrine.rb
+
+require "shrine"
+require "shrine/storage/s3"
+
+s3_options = {
+  access_key_id:     "<YOUR_ACCESS_KEY_ID>",
+  secret_access_key: "<YOUR_SECRET_ACCESS_KEY>",
+  bucket:            "<YOUR_BUCKET>",
+  region:            "<YOUR_REGION>",
+}
+
+Shrine.storages = {
+  cache: Shrine::Storage::S3.new(prefix: "cache", **s3_options),
+  store: Shrine::Storage::S3.new(**s3_options),
+}
+
+Shrine.plugin :sequel # load integration for the Sequel ORM
+Shrine.plugin :cached_attachment_data # for forms
+Shrine.plugin :restore_cached_data # refresh metadata when attaching the cached file
+```
+
+## Uploader
+
+Create an uploader for the types of files you'll be uploading:
+
+```rb
+# uploaders/image_uploader.rb
+
+class ImageUploader < Shrine
+end
+```
+
+Now add an attachment attribute to your model:
+
+```rb
+# models/article.rb
+
+class Article < Sequel::Model
+  include ImageUploader::Attachment.new(:cover_photo)
+end
+```
+
+You'll also need to add the `<attachment>_data` text or JSON column to that
+table:
+
+```rb
+Sequel.migration do
+  change do
+    add_column :articles, :cover_photo_data, :text
+  end
+end
+```
+
+## View
+
+In your model form you can now add form fields for the attachment attribute, and
+an image tag for the preview:
+
+```erb
+<div class="form-group">
+  <input type="hidden" name="article[cover_photo]" value="<%= @article.cached_cover_photo_data %>" class="upload-hidden">
+  <input type="file" name="article[cover_photo]" class="upload-file">
+</div>
+<img class="upload-preview">
+```
+
+The file field will be used for choosing files, and the hidden field for
+storing uploaded file data and retaining it across form redisplays in case
+of validation errors.
+
+You should now be able to upload the images via the form, and display them in
+your views:
+
+```erb
+<img src="<%= @article.cover_photo_url %>" width=500>
+```
+
+## Direct upload
+
+We can now add asynchronous direct uploads to the mix. We'll be using a
+JavaScript file upload library called [Uppy].
+
+Direct file uploads to S3 from the browser work in the following way:
+
+1. User selects the file
+2. On client side we fetch request params and URL for the S3 upload from the app
+3. Using this information we upload the file to S3
+
+### Presign endpoint
+
+So, on the server side we'll need to add an endpoint which returns valid
+request params and URL for the S3 upload. Shrine's `presign_endpoint` plugin
+bakes this functionality in, all we need to do is load the plugin and mount the
+endpoint to the desired path:
+
+```rb
+# config/shrine.rb
+
+# ...
+Shrine.plugin :presign_endpoint, presign_options: { method: :put }
+```
+```rb
+# app.rb
+
+class App < Roda
+  route do |r|
+    r.on "presign" do
+      r.run Shrine.presign_endpoint(:cache)
+    end
+
+    # ...
+  end
+end
+```
+
+### Uppy
+
+Now we can setup Uppy to do the direct uploads. The easiest way to install it
+is to pull the JavaScript and CSS files from [unpkg]:
+
+```erb
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
+    <script src="https://unpkg.com/whatwg-fetch@2.0.3/fetch.js"></script>
+    <script src="https://unpkg.com/uppy@0.24.2/dist/uppy.min.js"></script>
+    
+    <link href="https://unpkg.com/uppy@0.24.2/dist/uppy.min.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    ...
+  </body>
+</html>
+```
+
+Now we can add the following JavaScript code which will perform direct
+uploads to S3 when the user selects the file, using Shrine's presign endpoint,
+assigning the results to the hidden attachment field to be submitted:
+
+```js
+function fileUpload(fileInput) {
+  var imagePreview = document.querySelector('.image-preview')
+
+  fileInput.style.display = 'none' // uppy will add its own file input
+
+  var uppy = Uppy.Core({
+      id: fileInput.id,
+    })
+    .use(Uppy.FileInput, {
+      target:             fileInput.parentNode,
+      allowMultipleFiles: false,
+    })
+    .use(Uppy.Informer, {
+      target: fileInput.parentNode,
+    })
+    .use(Uppy.StatusBar, {
+      target: imagePreview.parentNode,
+    })
+
+  uppy.use(Uppy.AwsS3, {
+    getUploadParameters: function (file) {
+      return fetch('/presign?filename=' + file.name, { // Shrine's presign endpoint
+        credentials: 'same-origin', // send cookies
+      }).then(function (response) { return response.json() })
+    }
+  })
+
+  uppy.run()
+
+  uppy.on('upload-success', function (file, data, uploadURL) {
+    // show image preview
+    imagePreview.src = URL.createObjectURL(file.data)
+
+    // construct uploaded file data in the format that Shrine expects
+    var uploadedFileData = JSON.stringify({
+      id: uploadURL.match(/\/cache\/([^\?]+)/)[1], // extract key without prefix
+      storage: 'cache',
+      metadata: {
+        size:      file.size,
+        filename:  file.name,
+        mime_type: file.type,
+      }
+    })
+
+    // set hidden field value to the uploaded file data so that it's submitted with the form as the attachment
+    var hiddenInput = fileInput.parentNode.querySelector('.upload-hidden')
+    hiddenInput.value = uploadedFileData
+    
+    // clear Uppy's file input field from selected files
+    fileInput.parentNode.querySelector('.uppy-FileInput-input').value = ''
+  })
+
+  return uppy
+}
+
+document.querySelectorAll('input[type=file]').forEach(function (fileInput) {
+  fileUpload(fileInput)
+})
+```
+
+And that's it, now when a file is selected it will be asynchronously uploaded
+directly to your S3 bucket. During the upload a nice progress bar will be displayed,
+and when the upload finishes an image preview will be shown.
+
+[bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
+[Uppy]: https://uppy.io
+[unpkg]: https://unpkg.com
