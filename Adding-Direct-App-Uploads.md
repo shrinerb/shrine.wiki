@@ -167,7 +167,8 @@ function fileUpload(fileInput) {
     endpoint: '/images/upload', // Shrine's upload endpoint
     fieldName: 'file',
     headers: {
-      'X-CSRF-Token': document.querySelector('meta[name=_csrf]').content // not needed for Rails apps
+      // include rack_csrf token (not needed for Rails apps)
+      'X-CSRF-Token': document.querySelector('meta[name=_csrf]').content
     }
   })
 
