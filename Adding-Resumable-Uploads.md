@@ -200,7 +200,7 @@ function fileUpload(fileInput) {
     })
 
   uppy.use(Uppy.Tus, {
-    endpoint: 'http://localhost:9000/'
+    endpoint: '/files'
   })
 
   uppy.run()
