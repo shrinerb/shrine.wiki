@@ -15,7 +15,6 @@ gem "shrine", "~> 2.9"
 gem "aws-sdk-s3", "~> 1.2"
 gem "tus-server", "~> 2.0"
 gem "shrine-tus", "~> 1.2"
-gem "goliath-rack_proxy", "~> 1.0" # if running the tus server standalone
 ```
 
 ## Configuration
@@ -39,13 +38,16 @@ s3_options = {
 
 Shrine.storages = {
   cache: Shrine::Storage::S3.new(prefix: "cache", **s3_options),
-  store: Shrine::Storage::S3.new(prefix: "store", **s3_options),
+  store: Shrine::Storage::S3.new(**s3_options),
   tus:   Shrine::Storage::Tus.new,
 }
 
 Shrine.plugin :sequel # load integration for the Sequel ORM
 Shrine.plugin :cached_attachment_data # for forms
 ```
+
+Notice the additional `:tus` storage, it will download files
+from the tus server.
 
 ## Uploader
 
@@ -111,44 +113,44 @@ of validation errors.
 
 We can now add asynchronous direct uploads to the mix. We'll be using a
 JavaScript file upload library called [Uppy] (which will require [tus-js-client]
-as well) to upload files to a tus server.
+as well) to upload files to the tus server.
 
-## Tus server
+### Tus Server
 
-The tus server handles resumable uploads from a tus client, in our case will be
-using [tus-ruby-server]. For optimal performance it's best to run it on [Goliath]
-as a standalone process. You can create a `tus.rb` file with a [goliath-rack_proxy]
-setup, telling the tus server to store uploaded data on AWS S3, and run it port 9000.
+The tus server we'll be using is [tus-ruby-server]. We can mount it inside our app:
 
 ```rb
-# tus.rb
-
 require "tus/server"
-require "goliath/rack_proxy"
 
-Tus::Server.opts[:storage] = Tus::Storage::S3.new(
-  access_key_id:     "<YOUR_ACCESS_KEY_ID>",
-  secret_access_key: "<YOUR_SECRET_ACCESS_KEY>",
-  region:            "<YOUR_REGION>",
-  bucket:            "<YOUR_BUCKET>",
-  prefix:            "tus", # separate it from permanent Shrine storage
-)
+# config.ru (Rack)
+map "/files" do
+  run Tus::Server
+end
 
-class GoliathTusServer < Goliath::RackProxy
-  rack_app Tus::Server
-  rewindable_input false # set to true if you're using checksums
+# OR
+
+# config/routes.rb (Rails)
+Rails.application.routes.draw do
+  # ...
+  mount Tus::Server => "/files"
 end
 ```
-```sh
-$ bundle exec ruby tus.rb --stdout # runs on port 9000
+
+By default the uploaded files will be stored in the `data/` directory. In production we don't want to serve uploaded files through our Ruby application, as that's very inefficient. So, we want to configure our frontend server (Nginx, Apache) to allow serving files, and then use the `Rack::Sendfile` middleware in our app.
+
+```rb
+# config.ru (Rack)
+use Rack::Sendfile, "X-Sendfile" # Apache, lighttpd
+# or
+use Rack::Sendfile, "X-Accel-Redirect" # Nginx
+
+# OR
+
+# config/environments/production.rb (Rails)
+config.action_dispatch.x_sendfile_header = "X-Sendfile" # Apache and lighttpd
+# or
+config.action_dispatch.x_sendfile_header = "X-Accel-Redirect" # Nginx
 ```
-
-Alternatively, you can mount the tus server inside your app, in which case
-it will run in the same process and on the same web server as your app. See
-the "[Usage]" section in the tus-ruby-server README for more details.
-
-You'll want to periodically expire old uploads, see the "[Expiration]" section
-in the tus-ruby-server README for more details.
 
 ### Uppy
 
