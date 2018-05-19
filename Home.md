@@ -1,4 +1,4 @@
-This wiki includes some additional examples related to Shrine.
+This wiki includes some additional guides for integrating Shrine with other 3rd-party libraries.
 
 * [[Backgrounding libraries]]
 * [[FineUploader]]
