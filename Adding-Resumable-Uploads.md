@@ -166,9 +166,9 @@ is to pull the JavaScript and CSS files from [unpkg]:
     <!-- tus-js-client that Uppy's Tus plugin will use -->
     <script src="https://unpkg.com/tus-js-client@1.4.5/dist/tus.js"></script>
     <!-- Uppy script -->
-    <script src="https://unpkg.com/uppy@0.24.2/dist/uppy.min.js"></script>
+    <script src="https://unpkg.com/uppy@0.24.4/dist/uppy.min.js"></script>
     <!-- Uppy stylesheet -->
-    <link href="https://unpkg.com/uppy@0.24.2/dist/uppy.min.css" rel="stylesheet" />
+    <link href="https://unpkg.com/uppy@0.24.4/dist/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -189,13 +189,12 @@ function fileUpload(fileInput) {
       id: fileInput.id,
     })
     .use(Uppy.FileInput, {
-      target:             fileInput.parentNode,
-      allowMultipleFiles: false,
+      target: fileInput.parentNode,
     })
     .use(Uppy.Informer, {
       target: fileInput.parentNode,
     })
-    .use(Uppy.StatusBar, {
+    .use(Uppy.ProgressBar, {
       target: imagePreview.parentNode,
     })
 
@@ -220,9 +219,6 @@ function fileUpload(fileInput) {
     // set hidden field value to the uploaded file data so that it's submitted with the form as the attachment
     var hiddenInput = fileInput.parentNode.querySelector('.upload-hidden')
     hiddenInput.value = uploadedFileData
-    
-    // clear Uppy's file input field from selected files
-    fileInput.parentNode.querySelector('.uppy-FileInput-input').value = ''
   })
 
   return uppy
