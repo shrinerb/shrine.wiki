@@ -117,22 +117,17 @@ as well) to upload files to the tus server.
 
 ### Tus Server
 
-The tus server we'll be using is [tus-ruby-server]. We can mount it inside our app:
+The tus server we'll be using is [tus-ruby-server]. We can run it inside our Roda app on `/files`:
 
 ```rb
 require "tus/server"
 
-# config.ru (Rack)
-map "/files" do
-  run Tus::Server
-end
+route do |r|
+  r.on "files" do
+    r.run Tus::Server
+  end
 
-# OR
-
-# config/routes.rb (Rails)
-Rails.application.routes.draw do
   # ...
-  mount Tus::Server => "/files"
 end
 ```
 
