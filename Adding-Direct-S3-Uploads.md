@@ -145,20 +145,15 @@ endpoint to the desired path:
 ```rb
 # config/shrine.rb
 
-# ...
 Shrine.plugin :presign_endpoint, presign_options: { method: :put }
 ```
 ```rb
-# app.rb
-
-class App < Roda
-  route do |r|
-    r.on "presign" do
-      r.run Shrine.presign_endpoint(:cache)
-    end
-
-    # ...
+route do |r|
+  r.on "presign" do
+    r.run Shrine.presign_endpoint(:cache)
   end
+
+  # ...
 end
 ```
 
