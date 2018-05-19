@@ -101,20 +101,15 @@ the plugin and mount the endpoint to the desired path.
 ```rb
 # config/shrine.rb
 
-# ...
 Shrine.plugin :upload_endpoint
 ```
 ```rb
-# app.rb
-
-class App < Roda
-  route do |r|
-    r.on "images/upload" do
-      r.run ImageUploader.upload_endpoint(:cache)
-    end
-
-    # ...
+route do |r|
+  r.on "images/upload" do
+    r.run ImageUploader.upload_endpoint(:cache)
   end
+
+  # ...
 end
 ```
 
