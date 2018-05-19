@@ -74,6 +74,18 @@ end
 use Authentication
 ```
 
+This will work on any Rack-based web framework. However, you can probably find simpler alternatives by using features that your web framework provides, such as `constraints` for Rails.
+
+```rb
+# config/routes.rb
+
+Rails.application.routes.draw do
+  constraints(-> (req) { req.env["warden"].authenticate! }) do
+    mount Shrine.download_endpoint => "/attachments"
+  end
+end
+```
+
 ## Devise
 
 [Devise] is an authentication solution for Rails built on top of [Warden]. The most common way to authenticate requests with Devise is at the controller level, but Devise also has Rack-based authentication thanks to Warden. 
