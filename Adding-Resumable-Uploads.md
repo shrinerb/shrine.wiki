@@ -13,7 +13,7 @@ Add Shrine, aws-sdk-s3, [tus-ruby-server] and [shrine-tus] to the Gemfile:
 
 gem "shrine", "~> 2.9"
 gem "aws-sdk-s3", "~> 1.2"
-gem "tus-server", "~> 2.0"
+gem "tus-server", "~> 2.1"
 gem "shrine-tus", "~> 1.2"
 ```
 
@@ -117,11 +117,17 @@ as well) to upload files to the tus server.
 
 ### Tus Server
 
-The tus server we'll be using is [tus-ruby-server]. We can run it inside our Roda app on `/files`:
+The tus server we'll be using is [tus-ruby-server]. We'll require it and tell it to redirect download requests to the AWS S3:
 
 ```rb
 require "tus/server"
 
+Tus::Server.opts[:download_url] = true # have download requests redirect to AWS S3
+```
+
+We can now run the `Tus::Server` application on `/files`:
+
+```rb
 route do |r|
   r.on "files" do
     r.run Tus::Server
@@ -129,22 +135,6 @@ route do |r|
 
   # ...
 end
-```
-
-By default the uploaded files will be stored in the `data/` directory. In production we don't want to serve uploaded files through our Ruby application, as that's very inefficient. So, we want to configure our frontend server (Nginx, Apache) to allow serving files, and then use the `Rack::Sendfile` middleware in our app.
-
-```rb
-# config.ru (Rack)
-use Rack::Sendfile, "X-Sendfile" # Apache, lighttpd
-# or
-use Rack::Sendfile, "X-Accel-Redirect" # Nginx
-
-# OR
-
-# config/environments/production.rb (Rails)
-config.action_dispatch.x_sendfile_header = "X-Sendfile" # Apache and lighttpd
-# or
-config.action_dispatch.x_sendfile_header = "X-Accel-Redirect" # Nginx
 ```
 
 ### Uppy
@@ -194,7 +184,8 @@ function fileUpload(fileInput) {
     })
 
   uppy.use(Uppy.Tus, {
-    endpoint: '/files'
+    endpoint: '/files',
+    chunkSize: 5*1024*1024, // required unless tus-ruby-server is running on Goliath
   })
 
   uppy.run()
