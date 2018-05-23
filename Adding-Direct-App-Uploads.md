@@ -192,5 +192,11 @@ And that's it, now when a file is selected it will be asynchronously uploaded
 to your app. During the upload a nice progress bar will be displayed, and when
 the upload finishes an image preview will be shown.
 
+## See also
+
+* [[Adding Direct S3 Uploads]]
+* [[Authenticating Endpoints]]
+* [[Using Checksums in Direct Uploads]]
+
 [Uppy]: https://uppy.io
 [unpkg]: https://unpkg.com
