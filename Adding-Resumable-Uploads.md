@@ -228,6 +228,12 @@ And that's it, now when a video is selected it will be asynchronously uploaded
 to your tus server, and the upload will be automatically resumed in case of any
 interruptions. During the upload a nice progress bar will be displayed.
 
+## See Also
+
+* [[Adding Direct App Uploads]]
+* [[Adding Direct S3 Uploads]]
+* [[Authenticating-Endpoints]]
+
 [tus]: https://tus.io
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
 [shrine-tus]: https://github.com/shrinerb/shrine-tus
