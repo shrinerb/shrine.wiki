@@ -244,6 +244,12 @@ And that's it, now when a file is selected it will be asynchronously uploaded
 directly to your S3 bucket. During the upload a nice progress bar will be displayed,
 and when the upload finishes an image preview will be shown.
 
+## See Also
+
+* [[Adding Direct App Uploads]]
+* [[Authenticating Endpoints]]
+* [[Using Checksums in Direct Uploads]]
+
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
 [Uppy]: https://uppy.io
 [unpkg]: https://unpkg.com
