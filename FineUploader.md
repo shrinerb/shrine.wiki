@@ -11,3 +11,9 @@ plugin :direct_upload, rack_response: -> (uploaded_file, request) do
   [200, {"Content-Type" => "application/json"}, [{success: true, uploaded_file: uploaded_file.data}.to_json]]
 end
 ```
+
+## See Also
+
+* [[Adding Direct App Uploads]]
+* [[Adding Direct S3 Uploads]]
+* [[Adding Resumable Uploads]]
