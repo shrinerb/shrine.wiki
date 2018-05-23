@@ -116,6 +116,12 @@ end
 
 [Sorcery], [Clearance], and [Authlogic] can all authenticate only at the controller level, so they can't be used to authenticate Shrine endpoints.
 
+## See Also
+
+* [[Adding Direct App Uploads]]
+* [[Adding Direct S3 Uploads]]
+* [[Adding Resumable Uploads]]
+
 [Rodauth]: https://github.com/jeremyevans/rodauth 
 [Devise]: https://github.com/plataformatec/devise
 [Warden]: https://github.com/wardencommunity/warden
