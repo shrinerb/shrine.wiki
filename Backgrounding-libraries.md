@@ -11,6 +11,8 @@ Shrine requires you to define and call background jobs directly, which means you
 * [Qu](#qu)
 * ...
 
+First you need to load the plugin:
+
 ```rb
 Shrine.plugin :backgrounding
 ```
