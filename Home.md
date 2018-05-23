@@ -11,4 +11,7 @@ Here are some basic walkthroughs for adding direct uploads using [Uppy]:
 * [[Adding Resumable Uploads]]
 * [[Using Checksums in Direct Uploads]]
 
+For guides on image processing see the [ImageProcessing wiki].
+
 [Uppy]: https://uppy.io
+[ImageProcessing wiki]: https://github.com/janko-m/image_processing/wiki
