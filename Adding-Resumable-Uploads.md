@@ -232,7 +232,7 @@ interruptions. During the upload a nice progress bar will be displayed.
 
 * [[Adding Direct App Uploads]]
 * [[Adding Direct S3 Uploads]]
-* [[Authenticating-Endpoints]]
+* [[Authenticating Endpoints]]
 
 [tus]: https://tus.io
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
