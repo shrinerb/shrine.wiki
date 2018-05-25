@@ -117,12 +117,20 @@ as well) to upload files to the tus server.
 
 ### Tus Server
 
-The tus server we'll be using is [tus-ruby-server]. We'll require it and tell it to redirect download requests to the AWS S3 (to avoid serving uploaded files through the app):
+The tus server we'll be using is [tus-ruby-server]. We'll configure it to use AWS S3 storage and tell it to redirect download requests to the S3 object directly (to avoid serving uploaded files through the app):
 
 ```rb
 require "tus/server"
+require "tus/storage/s3"
 
-Tus::Server.opts[:download_url] = true # have download requests redirect to AWS S3
+Tus::Server.opts[:storage] = Tus::Storage::S3.new(
+  bucket:            "<YOUR BUCKET>",
+  access_key_id:     "<YOUR ACCESS KEY ID>",
+  secret_access_key: "<YOUR SECRET ACCESS KEY>",
+  region:            "<YOUR REGION>",
+)
+
+Tus::Server.opts[:download_url] = true # download requests should redirect to AWS S3
 ```
 
 We can now run the `Tus::Server` application on `/files`:
