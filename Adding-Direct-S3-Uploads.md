@@ -235,7 +235,7 @@ function fileUpload(fileInput) {
   return uppy
 }
 
-document.querySelectorAll('input[type=file]').forEach(function (fileInput) {
+document.querySelectorAll('.upload-file').forEach(function (fileInput) {
   fileUpload(fileInput)
 })
 ```
