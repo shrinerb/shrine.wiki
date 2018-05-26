@@ -130,7 +130,7 @@ Tus::Server.opts[:storage] = Tus::Storage::S3.new(
   region:            "<YOUR REGION>",
 )
 
-Tus::Server.opts[:download_url] = true # download requests should redirect to AWS S3
+Tus::Server.opts[:redirect_download] = true # makes download requests redirect to AWS S3
 ```
 
 We can now run the `Tus::Server` application on `/files`:
