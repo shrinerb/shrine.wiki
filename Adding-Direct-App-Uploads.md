@@ -140,7 +140,7 @@ the results to the hidden attachment field to be submitted:
 
 ```js
 function fileUpload(fileInput) {
-  var imagePreview = document.querySelector('.image-preview')
+  var imagePreview = document.querySelector('.upload-preview')
 
   fileInput.style.display = 'none' // uppy will add its own file input
 
