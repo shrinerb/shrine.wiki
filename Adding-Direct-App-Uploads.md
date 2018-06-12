@@ -160,10 +160,6 @@ function fileUpload(fileInput) {
   uppy.use(Uppy.XHRUpload, {
     endpoint: '/images/upload', // Shrine's upload endpoint
     fieldName: 'file',
-    headers: {
-      // include rack_csrf token (not needed for Rails apps)
-      'X-CSRF-Token': document.querySelector('meta[name=_csrf]').content
-    }
   })
 
   uppy.run()
