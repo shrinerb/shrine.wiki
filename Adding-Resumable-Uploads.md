@@ -147,21 +147,17 @@ end
 
 ### Uppy
 
-Now we can setup Uppy to asynchronous uploads. The easiest way to install it
-is to pull the JavaScript and CSS files from [unpkg]:
+Now we can setup Uppy to asynchronous uploads. First we'll pull in the necessary JavaScript and CSS files:
 
 ```erb
 <!DOCTYPE html>
 <html>
   <head>
-    <!-- polyfill needed for Uppy and our custom script -->
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
-    <!-- tus-js-client that Uppy's Tus plugin will use -->
     <script src="https://unpkg.com/tus-js-client@1.4.5/dist/tus.js"></script>
-    <!-- Uppy script -->
-    <script src="https://unpkg.com/uppy@0.24.4/dist/uppy.min.js"></script>
-    <!-- Uppy stylesheet -->
-    <link href="https://unpkg.com/uppy@0.24.4/dist/uppy.min.css" rel="stylesheet" />
+    <script src="https://transloadit.edgly.net/releases/uppy/v0.25.2/dist/uppy.min.js"></script>
+
+    <link href="https://transloadit.edgly.net/releases/uppy/v0.25.2/dist/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -195,8 +191,6 @@ function fileUpload(fileInput) {
     endpoint: '/files',
     chunkSize: 5*1024*1024, // required unless tus-ruby-server is running on Goliath
   })
-
-  uppy.run()
 
   uppy.on('upload-success', function (file, data) {
     // construct uploaded file data from the tus URL
@@ -237,10 +231,5 @@ interruptions. During the upload a nice progress bar will be displayed.
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
 [shrine-tus]: https://github.com/shrinerb/shrine-tus
 [tus-ruby-server]: https://github.com/janko-m/tus-ruby-server
-[Goliath]: https://github.com/postrank-labs/goliath
-[goliath-rack_proxy]: https://github.com/janko-m/goliath-rack_proxy
-[Usage]: https://github.com/janko-m/tus-ruby-server#usage
-[Expiration]: https://github.com/janko-m/tus-ruby-server#expiration
 [Uppy]: https://uppy.io
 [tus-js-client]: https://github.com/tus/tus-js-client
-[unpkg]: https://unpkg.com
