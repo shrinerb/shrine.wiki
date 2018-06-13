@@ -192,4 +192,3 @@ the upload finishes an image preview will be shown.
 * [[Using Checksums in Direct Uploads]]
 
 [Uppy]: https://uppy.io
-[unpkg]: https://unpkg.com
