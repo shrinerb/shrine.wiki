@@ -106,6 +106,11 @@ fileMD5(file).then(function (hash) {
 })
 ```
 
+## See Also
+
+* [[Adding Direct App Uploads]]
+* [[Adding Direct S3 Uploads]]
+
 [spark-md5]: https://github.com/satazor/js-spark-md5
 [chunked-file-reader]: https://github.com/kamichidu/js-chunked-file-reader
 [unpkg]: https://unpkg.com/
