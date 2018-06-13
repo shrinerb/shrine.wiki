@@ -115,17 +115,16 @@ end
 
 ### Uppy
 
-Now we can setup Uppy to do the direct uploads. The easiest way to install it
-is to pull the JavaScript and CSS files from [unpkg]:
+Now we can setup Uppy to do the direct uploads. First we'll pull in the necessary JavaScript and CSS files:
 
 ```erb
 <!DOCTYPE html>
 <html>
   <head>
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
-    <script src="https://unpkg.com/uppy@0.24.4/dist/uppy.min.js"></script>
+    <script src="https://transloadit.edgly.net/releases/uppy/v0.25.2/dist/uppy.min.js"></script>
     
-    <link href="https://unpkg.com/uppy@0.24.4/dist/uppy.min.css" rel="stylesheet" />
+    <link href="https://transloadit.edgly.net/releases/uppy/v0.25.2/dist/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -161,8 +160,6 @@ function fileUpload(fileInput) {
     endpoint: '/images/upload', // Shrine's upload endpoint
     fieldName: 'file',
   })
-
-  uppy.run()
 
   uppy.on('upload-success', function (file, data) {
     // show image preview
