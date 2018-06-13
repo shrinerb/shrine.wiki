@@ -159,8 +159,7 @@ end
 
 ### Uppy
 
-Now we can setup Uppy to do the direct uploads. The easiest way to install it
-is to pull the JavaScript and CSS files from [unpkg]:
+Now we can setup Uppy to do the direct uploads. First we'll pull in the necessary JavaScript and CSS files:
 
 ```erb
 <!DOCTYPE html>
@@ -168,9 +167,9 @@ is to pull the JavaScript and CSS files from [unpkg]:
   <head>
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
     <script src="https://unpkg.com/whatwg-fetch@2.0.3/fetch.js"></script>
-    <script src="https://unpkg.com/uppy@0.24.4/dist/uppy.min.js"></script>
+    <script src="https://transloadit.edgly.net/releases/uppy/v0.25.2/dist/uppy.min.js"></script>
     
-    <link href="https://unpkg.com/uppy@0.24.4/dist/uppy.min.css" rel="stylesheet" />
+    <link href="https://transloadit.edgly.net/releases/uppy/v0.25.2/dist/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -209,8 +208,6 @@ function fileUpload(fileInput) {
       }).then(function (response) { return response.json() })
     }
   })
-
-  uppy.run()
 
   uppy.on('upload-success', function (file, data, uploadURL) {
     // show image preview
@@ -252,4 +249,3 @@ and when the upload finishes an image preview will be shown.
 
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
 [Uppy]: https://uppy.io
-[unpkg]: https://unpkg.com
