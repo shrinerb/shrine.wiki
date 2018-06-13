@@ -81,7 +81,6 @@ Uppy.Core({
     }
   })
   // ...
-  .run()
 ```
 
 ## Upload endpoint
@@ -104,7 +103,6 @@ fileMD5(file).then(function (hash) {
       }
     })
     // ...
-    .run()
 })
 ```
 
