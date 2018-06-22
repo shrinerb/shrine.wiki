@@ -1,3 +1,14 @@
+This walkthrough shows how to add asynchronous uploads to a Roda & Sequel app,
+though the instructions are equally applicable to a Rails & ActiveRecord app.
+The flow will go like this:
+
+1. User selects file(s)
+2. For each file a request is made to a [presign endpoint] to fetch AWS S3 upload parameters
+3. Files are uploaded asynchronously to AWS S3
+4. Uploaded file JSON data is written to a hidden field
+5. Form is submitted instantaneously as it only has to submit the JSON data
+6. JSON data is assigned to the Shrine attachment attribute (instead of the raw file)
+
 ## AWS S3 setup
 
 You'll need to create an AWS S3 bucket, which is where the uploads will be
@@ -247,5 +258,6 @@ and when the upload finishes an image preview will be shown.
 * [[Authenticating Endpoints]]
 * [[Using Checksums in Direct Uploads]]
 
+[presign endpoint]: https://shrinerb.com/rdoc/classes/Shrine/Plugins/PresignEndpoint.html
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
 [Uppy]: https://uppy.io

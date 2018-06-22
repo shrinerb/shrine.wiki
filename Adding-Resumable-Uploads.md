@@ -1,11 +1,18 @@
 In this walkthrough we show how to add support for [resumable uploads][tus] to a
-Roda & Sequel app, but the instructions are equally applicable to a Rails & ActiveRecord
-app. Having the ability the resume interrupted uploads is recommended when accepting large
-files from users (e.g. videos).
+Roda & Sequel app, though the instructions are equally applicable to a Rails &
+ActiveRecord app. Having the ability the resume interrupted uploads is
+recommended when accepting large files from users (e.g. videos). The flow will
+go like this:
 
-We will create a separate abstract uploader that will handle files uploaded to a
-[resumable upload endpoint][tus-ruby-server], so that potentially other smaller
-files you're managing can still use the regular upload flow. Uploads will be stored on
+1. User selects file(s)
+3. Files are uploaded asynchronously to a [resumable upload endpoint][tus-ruby-server]
+4. Uploaded file JSON data is written to a hidden field
+5. Form is submitted instantaneously as it only has to submit the JSON data
+6. JSON data is assigned to the Shrine attachment attribute (instead of the raw file)
+
+We will create a separate abstract uploader that will handle files uploaded to
+the [resumable upload endpoint][tus-ruby-server], so that we can still upload
+other smaller files using the regular upload flow. Uploads will be stored on
 AWS S3 to make it automatically work on Heroku.
 
 ## Installation
