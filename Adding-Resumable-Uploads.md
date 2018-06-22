@@ -1,8 +1,12 @@
-In this walkthrough we will be adding [resumable uploads][tus] to a Roda & Sequel app,
-which are suitable when dealing with large files (e.g. videos). We will create a separate
-abstract uploader that will handle files uploaded to the [resumable endpoint][tus-ruby-server],
-so that if you're uploading other smaller files they can still use the regular workflow.
-Uploads will be stored on AWS S3 to make it automatically work on Heroku.
+In this walkthrough we show how to add support for [resumable uploads][tus] to a
+Roda & Sequel app, but the instructions are equally applicable to a Rails & ActiveRecord
+app. Having the ability the resume interrupted uploads is recommended when accepting large
+files from users (e.g. videos).
+
+We will create a separate abstract uploader that will handle files uploaded to a
+[resumable upload endpoint][tus-ruby-server], so that potentially other smaller
+files you're managing can still use the regular upload flow. Uploads will be stored on
+AWS S3 to make it automatically work on Heroku.
 
 ## Installation
 
@@ -117,9 +121,14 @@ as well) to upload files to the tus server.
 
 ### Tus Server
 
-The tus server implementation we'll be using is [tus-ruby-server]. We'll configure it to use AWS S3 storage and tell it to redirect download requests to the S3 object directly (to avoid serving uploaded files through the app):
+The tus server implementation we'll be using is [tus-ruby-server]. We'll create an
+initializer where we'll configure the tus server to use AWS S3 storage and to redirect
+download requests to the S3 objects directly (to avoid serving uploaded files through
+the app):
 
 ```rb
+# config/tus.rb
+
 require "tus/server"
 require "tus/storage/s3"
 
