@@ -1,0 +1,24 @@
+This wiki has additional guides for integrating Shrine with other 3rd-party libraries. 
+
+For API documentation and guides on using Shrine, refer to [shrinerb.com](https://shrinerb.com)
+
+### Guides on using Shrine with:
+* [[Backgrounding libraries]]
+* [[FineUploader]]
+* [[Authenticating Endpoints]]
+
+### Guides for adding direct uploads using [Uppy]:
+* [[Adding Direct App Uploads]]
+* [[Adding Direct S3 Uploads]]
+* [[Adding Resumable Uploads]]
+* [[Using Checksums in Direct Uploads]]
+
+### Other Resources
+- Demo code: [Roda][roda demo] / [Rails][rails demo]
+- Guides on image processing: [ImageProcessing wiki].
+- Help & Discussion: [groups.google.com/group/ruby-shrine](https://groups.google.com/forum/#!forum/ruby-shrine)
+
+[Uppy]: https://uppy.io
+[ImageProcessing wiki]: https://github.com/janko-m/image_processing/wiki
+[roda demo]: https://github.com/shrinerb/shrine/tree/master/demo
+[rails demo]: https://github.com/erikdahlstrand/shrine-rails-example
