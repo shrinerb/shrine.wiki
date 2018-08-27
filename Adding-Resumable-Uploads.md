@@ -15,6 +15,9 @@ the [resumable upload endpoint][tus-ruby-server], so that we can still upload
 other smaller files using the regular upload flow. Uploads will be stored on
 AWS S3 to make it automatically work on Heroku.
 
+NOTE: If you would like to have resumable uploads directly to S3, you can use the
+`AwsS3Multipart` Uppy plugin accompanied with the [uppy-s3_multipart] gem.
+
 ## Installation
 
 Add Shrine, aws-sdk-s3, [tus-ruby-server] and [shrine-tus] to the Gemfile:
@@ -242,6 +245,7 @@ interruptions. During the upload a nice progress bar will be displayed.
 * [[Adding Direct App Uploads]]
 * [[Adding Direct S3 Uploads]]
 * [[Authenticating Endpoints]]
+* [uppy-s3_multipart]
 
 [tus]: https://tus.io
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
@@ -249,3 +253,5 @@ interruptions. During the upload a nice progress bar will be displayed.
 [tus-ruby-server]: https://github.com/janko-m/tus-ruby-server
 [Uppy]: https://uppy.io
 [tus-js-client]: https://github.com/tus/tus-js-client
+[AwsS3Multipart]: https://uppy.io/docs/aws-s3-multipart/
+[uppy-s3_multipart]: https://github.com/janko-m/uppy-s3_multipart
