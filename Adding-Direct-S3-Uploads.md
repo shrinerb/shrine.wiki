@@ -31,8 +31,8 @@ client.put_bucket_cors(
   bucket: "<YOUR BUCKET>",
   cors_configuration: {
     cors_rules: [{
-      allowed_headers: ["Authorization", "Content-Type", "Origin"],
-      allowed_methods: ["GET", "POST", "PUT"],
+      allowed_headers: ["Authorization", "Content-Type", "Origin", "ETag"],
+      allowed_methods: ["GET", "POST", "PUT", "DELETE"],
       allowed_origins: ["*"],
       max_age_seconds: 3000,
     }]
@@ -252,12 +252,18 @@ And that's it, now when a file is selected it will be asynchronously uploaded
 directly to your S3 bucket. During the upload a nice progress bar will be displayed,
 and when the upload finishes an image preview will be shown.
 
+NOTE: If you're dealing with larger files, consider using the [AwsS3Multipart] Uppy plugin
+accompanied with the [uppy-s3_multipart] gem.
+
 ## See Also
 
 * [[Adding Direct App Uploads]]
 * [[Authenticating Endpoints]]
 * [[Using Checksums in Direct Uploads]]
+* [uppy-s3_multipart]
 
 [presign endpoint]: https://shrinerb.com/rdoc/classes/Shrine/Plugins/PresignEndpoint.html
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
 [Uppy]: https://uppy.io
+[uppy-s3_multipart]: https://github.com/janko-m/uppy-s3_multipart
+[AwsS3Multipart]: https://uppy.io/docs/aws-s3-multipart/
