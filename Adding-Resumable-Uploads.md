@@ -16,7 +16,7 @@ other smaller files using the regular upload flow. Uploads will be stored on
 AWS S3 to make it automatically work on Heroku.
 
 NOTE: If you would like to have resumable uploads directly to S3, you can use the
-`AwsS3Multipart` Uppy plugin accompanied with the [uppy-s3_multipart] gem.
+[AwsS3Multipart] Uppy plugin accompanied with the [uppy-s3_multipart] gem.
 
 ## Installation
 
