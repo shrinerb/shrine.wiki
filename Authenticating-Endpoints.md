@@ -112,9 +112,9 @@ Rails.application.routes.draw do
 end
 ```
 
-## Sorcery, Clearance, Authlogic
+## Sorcery, Clearance, Authlogic, Knock
 
-[Sorcery], [Clearance], and [Authlogic] can all authenticate only at the controller level, so they can't be used to authenticate Shrine endpoints.
+[Sorcery], [Clearance], [Knock](https://github.com/nsarno/knock), and [Authlogic] can all authenticate only at the controller level, so they can't be used to authenticate Shrine endpoints.
 
 ## See Also
 
