@@ -114,7 +114,7 @@ end
 
 ## Sorcery, Clearance, Authlogic, Knock
 
-[Sorcery], [Clearance], [Knock](https://github.com/nsarno/knock), and [Authlogic] can all authenticate only at the controller level, so they can't be used to authenticate Shrine endpoints.
+[Sorcery], [Clearance], [Knock], and [Authlogic] can all authenticate only at the controller level, so they can't be used to authenticate Shrine endpoints.
 
 ## See Also
 
@@ -128,3 +128,4 @@ end
 [Sorcery]: https://github.com/Sorcery/sorcery
 [Clearance]: https://github.com/thoughtbot/clearance
 [Authlogic]: https://github.com/binarylogic/authlogic
+[Knock]: https://github.com/nsarno/knock
