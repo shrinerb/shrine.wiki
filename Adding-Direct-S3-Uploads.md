@@ -252,7 +252,7 @@ And that's it, now when a file is selected it will be asynchronously uploaded
 directly to your S3 bucket. During the upload a nice progress bar will be displayed,
 and when the upload finishes an image preview will be shown.
 
-NOTE: If you're dealing with larger files, consider using the [AwsS3Multipart] Uppy plugin
+If you're dealing with larger files, consider using the [AwsS3Multipart] Uppy plugin
 accompanied with the [uppy-s3_multipart] gem.
 
 ## See Also
