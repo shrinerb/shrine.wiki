@@ -15,30 +15,32 @@ You'll need to create an AWS S3 bucket, which is where the uploads will be
 stored. See [this walkthrough][bucket creation] on how to do that.
 
 Next you'll need to configure CORS for that bucket, so that it accepts uploads
-directly from the browser. To add the simplest (and the most permissible) CORS
-configuration, install the aws-sdk-s3 gem and run this script:
+directly from the client. In the AWS S3 Console go to your bucket, click on the
+"Permissions" tab and then on "CORS configuration". There paste in the following:
 
 ```rb
-require "aws-sdk-s3"
-
-client = Aws::S3::Client.new(
-  access_key_id:     "<YOUR KEY>",
-  secret_access_key: "<YOUR SECRET>",
-  region:            "<REGION>",
-)
-
-client.put_bucket_cors(
-  bucket: "<YOUR BUCKET>",
-  cors_configuration: {
-    cors_rules: [{
-      allowed_headers: ["Authorization", "Content-Type", "Origin", "ETag"],
-      allowed_methods: ["GET", "POST", "PUT", "DELETE"],
-      allowed_origins: ["*"],
-      max_age_seconds: 3000,
-    }]
-  }
-)
+<?xml version="1.0" encoding="UTF-8"?>
+<CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+  <CORSRule>
+    <AllowedOrigin>https://my-app.com</AllowedOrigin>
+    <AllowedMethod>GET</AllowedMethod>
+    <AllowedMethod>POST</AllowedMethod>
+    <AllowedMethod>PUT</AllowedMethod>
+    <MaxAgeSeconds>3000</MaxAgeSeconds>
+    <AllowedHeader>Authorization</AllowedHeader>
+    <AllowedHeader>x-amz-date</AllowedHeader>
+    <AllowedHeader>x-amz-content-sha256</AllowedHeader>
+    <AllowedHeader>content-type</AllowedHeader>
+  </CORSRule>
+  <CORSRule>
+    <AllowedOrigin>*</AllowedOrigin>
+    <AllowedMethod>GET</AllowedMethod>
+    <MaxAgeSeconds>3000</MaxAgeSeconds>
+  </CORSRule>
+</CORSConfiguration>
 ```
+
+Replace `https://my-app.com` with the URL to your app (in development you can set this to `*`). Once you've hit "Save", it may take some time for the new CORS settings to be applied.
 
 ## Installation
 
@@ -252,8 +254,8 @@ And that's it, now when a file is selected it will be asynchronously uploaded
 directly to your S3 bucket. During the upload a nice progress bar will be displayed,
 and when the upload finishes an image preview will be shown.
 
-If you're dealing with larger files, consider using the [AwsS3Multipart] Uppy plugin
-accompanied with the [uppy-s3_multipart] gem.
+If you're dealing with larger files, you can make the uploads resumable by using the
+[AwsS3Multipart] Uppy plugin instead, with [uppy-s3_multipart] gem on the backend.
 
 ## See Also
 
