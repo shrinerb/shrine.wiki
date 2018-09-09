@@ -18,7 +18,7 @@ Next you'll need to configure CORS for that bucket, so that it accepts uploads
 directly from the client. In the AWS S3 Console go to your bucket, click on the
 "Permissions" tab and then on "CORS configuration". There paste in the following:
 
-```rb
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
   <CORSRule>
