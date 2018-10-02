@@ -1,4 +1,6 @@
-This wiki has additional guides for integrating Shrine with other 3rd-party libraries. For API documentation and guides on using Shrine, refer to [shrinerb.com](https://shrinerb.com)
+This wiki has additional guides for integrating Shrine with other 3rd-party libraries.
+
+For API documentation and guides on using Shrine, refer to [shrinerb.com](https://shrinerb.com)
 
 ### Guides on using Shrine with:
 * [[Backgrounding libraries]]
