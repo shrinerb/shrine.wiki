@@ -76,7 +76,7 @@ Uppy.Core({
   .use(Uppy.AwsS3, {
     getUploadParameters: function (file) {
       return fileMD5(file.data)
-        .then(function (hash) { return fetch('/presign?filename='+ file.name + '&checksum=' + hash) })
+        .then(function (md5) { return fetch('/presign?filename='+ file.name + '&checksum=' + md5) })
         .then(function (response) { return response.json() })
     }
   })
@@ -90,19 +90,17 @@ you can also use checksums, as the upload endpoint automatically detects the `Co
 header. With [Uppy] it could look like this:
 
 ```js
-fileMD5(file).then(function (hash) { 
+fileMD5(file).then(function (md5) { 
   Uppy.Core({
       // ...
     })
     .use(Uppy.XHRUpload, {
       endpoint: '/upload',
       fieldName: 'file',
-      headers: {
-        'Content-MD5': hash,
-        'X-CSRF-Token': document.querySelector('meta[name=_csrf]').content,
-      }
+      headers: { 'Content-MD5': md5 },
     })
     // ...
+    .addFile({ name: file.name, type: file.type, data: file })
 })
 ```
 
