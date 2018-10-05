@@ -55,7 +55,8 @@ or to your app using the `upload_endpoint` plugin.
 When fetching upload parameters from the presign endpoint, Shrine storage's `#presign`
 function needs to know that you'll be adding the `Content-MD5` request header to the
 upload request. For both [AWS S3] and [Google Cloud] Shrine storage this is done by
-passing the `:content_md5` presign option:
+passing the `:content_md5` presign option, and for AWS S3 you need to also specify you
+want to presign a PUT request:
 
 ```rb
 Shrine.plugin :presign_endpoint, presign_options: -> (request) do
@@ -70,17 +71,30 @@ The above setup allows you to pass the MD5 hash via the `checksum` query paramet
 the request to the presign endpoint. With [Uppy] it could look like this:
 
 ```js
-Uppy.Core({
+uppy = Uppy.Core({
     // ...
   })
   .use(Uppy.AwsS3, {
     getUploadParameters: function (file) {
       return fileMD5(file.data)
-        .then(function (md5) { return fetch('/presign?filename='+ file.name + '&checksum=' + md5) })
+        .then(function (md5) { return fetch('/presign?filename=' + file.name + '&checksum=' + md5) })
         .then(function (response) { return response.json() })
     }
   })
   // ...
+
+uppy.on('upload-success', function(file, data, uploadURL) {
+  var uploadedFileData = JSON.stringify({
+    id: uploadURL.match(/\/cache\/([^\?]+)/)[1], // note the difference compared to POST presigns
+    storage: 'cache',
+    metadata: {
+      size:      file.size,
+      filename:  file.name,
+      mime_type: file.type,
+    }
+  })
+  // ...
+})
 ```
 
 ## Upload endpoint
