@@ -132,9 +132,9 @@ Now we can setup Uppy to do the direct uploads. First we'll pull in the necessar
 <html>
   <head>
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
-    <script src="https://transloadit.edgly.net/releases/uppy/v0.25.2/dist/uppy.min.js"></script>
+    <script src="https://transloadit.edgly.net/releases/uppy/v0.27.5/dist/uppy.min.js"></script>
     
-    <link href="https://transloadit.edgly.net/releases/uppy/v0.25.2/dist/uppy.min.css" rel="stylesheet" />
+    <link href="https://transloadit.edgly.net/releases/uppy/v0.27.5/dist/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -155,6 +155,7 @@ function fileUpload(fileInput) {
 
   var uppy = Uppy.Core({
       id: fileInput.id,
+      autoProceed: true,
     })
     .use(Uppy.FileInput, {
       target: fileInput.parentNode,
