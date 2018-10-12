@@ -189,9 +189,9 @@ Now we can setup Uppy to do the direct uploads. First we'll pull in the necessar
   <head>
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
     <script src="https://unpkg.com/whatwg-fetch@2.0.3/fetch.js"></script>
-    <script src="https://transloadit.edgly.net/releases/uppy/v0.25.2/dist/uppy.min.js"></script>
+    <script src="https://transloadit.edgly.net/releases/uppy/v0.27.5/dist/uppy.min.js"></script>
     
-    <link href="https://transloadit.edgly.net/releases/uppy/v0.25.2/dist/uppy.min.css" rel="stylesheet" />
+    <link href="https://transloadit.edgly.net/releases/uppy/v0.27.5/dist/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -212,6 +212,7 @@ function fileUpload(fileInput) {
 
   var uppy = Uppy.Core({
       id: fileInput.id,
+      autoProceed: true,
     })
     .use(Uppy.FileInput, {
       target: fileInput.parentNode,
@@ -225,8 +226,10 @@ function fileUpload(fileInput) {
 
   uppy.use(Uppy.AwsS3, {
     getUploadParameters: function (file) {
-      // Shrine's presign endpoint
-      return fetch('/presign?filename=' + encodeURIComponent(file.name) + '&type=' + file.type, {
+      var filename = encodeURIComponent(file.name)
+      var type     = encodeURIComponent(file.type)
+
+      return fetch('/presign?filename=' + filename + '&type=' + type, { // Shrine's presign endpoint
         credentials: 'same-origin', // send cookies
       }).then(function (response) { return response.json() })
     }
