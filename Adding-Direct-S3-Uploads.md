@@ -1,5 +1,5 @@
 This walkthrough shows how to add asynchronous uploads to a Roda & Sequel app,
-though the instructions are equally applicable to a Rails & ActiveRecord app.
+though the instructions are equally applicable to a Rails & Active Record app.
 The flow will go like this:
 
 1. User selects file(s)
@@ -170,13 +170,20 @@ Shrine.plugin :presign_endpoint, presign_options: -> (request) {
 }
 ```
 ```rb
+# For Roda app
 route do |r|
   r.on "presign" do
     r.run Shrine.presign_endpoint(:cache)
   end
-
   # ...
 end
+
+
+# For Rails app
+# config/routes.rb
+
+mount Shrine.presign_endpoint(:cache) => "/presign"
+
 ```
 
 ### Uppy
