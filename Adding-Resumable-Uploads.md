@@ -1,6 +1,6 @@
 In this walkthrough we show how to add support for [resumable uploads][tus] to a
 Roda & Sequel app, though the instructions are equally applicable to a Rails &
-ActiveRecord app. Having the ability the resume interrupted uploads is
+Active Record app. Having the ability the resume interrupted uploads is
 recommended when accepting large files from users (e.g. videos). The flow will
 go like this:
 
@@ -155,13 +155,20 @@ Tus::Server.opts[:redirect_download] = true # makes download requests redirect t
 We can now run the `Tus::Server` application on `/files`:
 
 ```rb
+# For Roda app
+
 route do |r|
   r.on "files" do
     r.run Tus::Server
   end
-
   # ...
 end
+
+# For Rails app
+# config/routes.rb
+
+mount Tus::Server => "/files"
+
 ```
 
 ### Uppy
