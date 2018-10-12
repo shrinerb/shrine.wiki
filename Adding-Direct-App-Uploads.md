@@ -1,6 +1,6 @@
 This walkthrough shows how to add asynchronous uploads to AWS S3 in a Roda &
 Sequel app, though the instructions are equally applicable to a Rails &
-ActiveRecord app. The flow will go like this:
+Active Record app. The flow will go like this:
 
 1. User selects file(s)
 2. Files are uploaded asynchronously to an [upload endpoint] on your app
@@ -114,13 +114,20 @@ the plugin and mount the endpoint to the desired path.
 Shrine.plugin :upload_endpoint
 ```
 ```rb
+# For Roda app
+
 route do |r|
   r.on "images/upload" do
     r.run ImageUploader.upload_endpoint(:cache)
   end
-
   # ...
 end
+
+# For Rails app
+# config/routes.rb
+
+mount Shrine.upload_endpoint(:cache) => "/upload"
+
 ```
 
 ### Uppy
