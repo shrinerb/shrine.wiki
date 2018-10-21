@@ -179,11 +179,11 @@ route do |r|
 end
 
 
-# For Rails app
-# config/routes.rb
-
-mount Shrine.presign_endpoint(:cache) => "/presign"
-
+# For Rails app (config/routes.rb)
+Rails.application.routes.draw do
+  mount Shrine.presign_endpoint(:cache) => "/presign"
+  # ...
+end
 ```
 
 ### Uppy
@@ -197,7 +197,7 @@ Now we can setup Uppy to do the direct uploads. First we'll pull in the necessar
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
     <script src="https://unpkg.com/whatwg-fetch@2.0.3/fetch.js"></script>
     <script src="https://transloadit.edgly.net/releases/uppy/v0.27.5/dist/uppy.min.js"></script>
-    
+
     <link href="https://transloadit.edgly.net/releases/uppy/v0.27.5/dist/uppy.min.css" rel="stylesheet" />
   </head>
 

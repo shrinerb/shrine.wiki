@@ -115,7 +115,6 @@ Shrine.plugin :upload_endpoint
 ```
 ```rb
 # For Roda app
-
 route do |r|
   r.on "images/upload" do
     r.run ImageUploader.upload_endpoint(:cache)
@@ -123,11 +122,11 @@ route do |r|
   # ...
 end
 
-# For Rails app
-# config/routes.rb
-
-mount Shrine.upload_endpoint(:cache) => "/upload"
-
+# For Rails app (config/routes.rb)
+Rails.application.routes.draw do
+  mount Shrine.upload_endpoint(:cache) => "/upload"
+  # ...
+end
 ```
 
 ### Uppy

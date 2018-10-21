@@ -156,7 +156,6 @@ We can now run the `Tus::Server` application on `/files`:
 
 ```rb
 # For Roda app
-
 route do |r|
   r.on "files" do
     r.run Tus::Server
@@ -164,11 +163,11 @@ route do |r|
   # ...
 end
 
-# For Rails app
-# config/routes.rb
-
-mount Tus::Server => "/files"
-
+# For Rails app (config/routes.rb)
+Rails.application.routes.draw do
+  mount Tus::Server => "/files"
+  # ...
+end
 ```
 
 ### Uppy
