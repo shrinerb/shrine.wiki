@@ -104,7 +104,7 @@ you can also use checksums, as the upload endpoint automatically detects the `Co
 header. With [Uppy] it could look like this:
 
 ```js
-fileMD5(file).then(function (md5) { 
+fileMD5(file).then(function (md5) {
   Uppy.Core({
       // ...
     })

@@ -172,7 +172,7 @@ Shrine.plugin :presign_endpoint, presign_options: -> (request) {
 ```rb
 # For Roda app
 route do |r|
-  r.on "presign" do
+  r.on "s3/params" do
     r.run Shrine.presign_endpoint(:cache)
   end
   # ...
@@ -181,14 +181,19 @@ end
 
 # For Rails app (config/routes.rb)
 Rails.application.routes.draw do
-  mount Shrine.presign_endpoint(:cache) => "/presign"
+  mount Shrine.presign_endpoint(:cache) => "/s3/params"
   # ...
 end
 ```
 
+We've mounted it to `/s3/params` because that's the same path at which Uppy
+[Companion] mounts its own endpoint, and it's the one that Uppy will call by
+default.
+
 ### Uppy
 
-Now we can setup Uppy to do the direct uploads. First we'll pull in the necessary JavaScript and CSS files:
+Now we can setup Uppy to do the direct uploads. First we'll pull in the
+necessary JavaScript and CSS files:
 
 ```erb
 <!DOCTYPE html>
@@ -196,9 +201,9 @@ Now we can setup Uppy to do the direct uploads. First we'll pull in the necessar
   <head>
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
     <script src="https://unpkg.com/whatwg-fetch@2.0.3/fetch.js"></script>
-    <script src="https://transloadit.edgly.net/releases/uppy/v0.27.5/dist/uppy.min.js"></script>
+    <script src="https://transloadit.edgly.net/releases/uppy/v0.28.0/dist/uppy.min.js"></script>
 
-    <link href="https://transloadit.edgly.net/releases/uppy/v0.27.5/dist/uppy.min.css" rel="stylesheet" />
+    <link href="https://transloadit.edgly.net/releases/uppy/v0.28.0/dist/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -232,14 +237,7 @@ function fileUpload(fileInput) {
     })
 
   uppy.use(Uppy.AwsS3, {
-    getUploadParameters: function (file) {
-      var filename = encodeURIComponent(file.name)
-      var type     = encodeURIComponent(file.type)
-
-      return fetch('/presign?filename=' + filename + '&type=' + type, { // Shrine's presign endpoint
-        credentials: 'same-origin', // send cookies
-      }).then(function (response) { return response.json() })
-    }
+    serverUrl: '/', // will call Shrine's presign endpoint on `/s3/params`
   })
 
   uppy.on('upload-success', function (file, data) {
@@ -289,3 +287,4 @@ If you're dealing with larger files, you can make the uploads resumable by using
 [Uppy]: https://uppy.io
 [uppy-s3_multipart]: https://github.com/janko-m/uppy-s3_multipart
 [AwsS3Multipart]: https://uppy.io/docs/aws-s3-multipart/
+[Companion]: https://uppy.io/docs/companion

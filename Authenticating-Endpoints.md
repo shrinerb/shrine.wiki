@@ -90,13 +90,13 @@ end
 
 [Devise] is an authentication solution for Rails built on top of [Warden]. The most common way to authenticate requests with Devise is at the controller level, but Devise also has Rack-based authentication thanks to Warden. 
 
-Let's assume we've mounted a `presign_endpoint` to `/presign`:
+Let's assume we've mounted a `presign_endpoint` to `/s3/params`:
 
 ```rb
 # config/routes.rb
 
 Rails.application.routes.draw do
-  mount Shrine.presign_endpoint(:cache) => "/presign"
+  mount Shrine.presign_endpoint(:cache) => "/s3/params"
 end
 ```
 
@@ -107,7 +107,7 @@ In that case we can add authentication by wrapping the `mount` call in an `authe
 
 Rails.application.routes.draw do
   authenticate do
-    mount Shrine.presign_endpoint(:cache) => "/presign"
+    mount Shrine.presign_endpoint(:cache) => "/s3/params"
   end
 end
 ```
