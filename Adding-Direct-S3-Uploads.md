@@ -159,6 +159,7 @@ endpoint to the desired path:
 # config/shrine.rb
 
 Shrine.plugin :presign_endpoint, presign_options: -> (request) {
+  # Uppy will send the "filename" and "type" query parameters
   filename = request.params["filename"]
   type     = request.params["type"]
 
