@@ -179,7 +179,6 @@ Now we can setup Uppy to asynchronous uploads. First we'll pull in the necessary
 <html>
   <head>
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
-    <script src="https://unpkg.com/tus-js-client@1.5.1/dist/tus.js"></script>
     <script src="https://transloadit.edgly.net/releases/uppy/v0.28.0/dist/uppy.min.js"></script>
 
     <link href="https://transloadit.edgly.net/releases/uppy/v0.28.0/dist/uppy.min.css" rel="stylesheet" />
