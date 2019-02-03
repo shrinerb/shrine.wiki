@@ -286,6 +286,6 @@ If you're dealing with larger files, you can make the uploads resumable by using
 [presign endpoint]: https://shrinerb.com/rdoc/classes/Shrine/Plugins/PresignEndpoint.html
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
 [Uppy]: https://uppy.io
-[uppy-s3_multipart]: https://github.com/janko-m/uppy-s3_multipart
+[uppy-s3_multipart]: https://github.com/janko/uppy-s3_multipart
 [AwsS3Multipart]: https://uppy.io/docs/aws-s3-multipart/
 [Companion]: https://uppy.io/docs/companion

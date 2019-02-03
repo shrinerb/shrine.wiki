@@ -256,8 +256,8 @@ interruptions. During the upload a nice progress bar will be displayed.
 [tus]: https://tus.io
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
 [shrine-tus]: https://github.com/shrinerb/shrine-tus
-[tus-ruby-server]: https://github.com/janko-m/tus-ruby-server
+[tus-ruby-server]: https://github.com/janko/tus-ruby-server
 [Uppy]: https://uppy.io
 [tus-js-client]: https://github.com/tus/tus-js-client
 [AwsS3Multipart]: https://uppy.io/docs/aws-s3-multipart/
-[uppy-s3_multipart]: https://github.com/janko-m/uppy-s3_multipart
+[uppy-s3_multipart]: https://github.com/janko/uppy-s3_multipart

@@ -19,7 +19,7 @@ For API documentation and guides on using Shrine, refer to [shrinerb.com](https:
 - Help & Discussion: [Ruby-shrine Google group]
 
 [Uppy]: https://uppy.io
-[ImageProcessing wiki]: https://github.com/janko-m/image_processing/wiki
+[ImageProcessing wiki]: https://github.com/janko/image_processing/wiki
 [roda demo]: https://github.com/shrinerb/shrine/tree/master/demo
 [rails demo]: https://github.com/erikdahlstrand/shrine-rails-example
 [Ruby-shrine Google group]: https://groups.google.com/forum/#!forum/ruby-shrine
