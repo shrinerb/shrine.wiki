@@ -2,16 +2,17 @@ This wiki has additional guides for integrating Shrine with other 3rd-party libr
 
 For API documentation and guides on using Shrine, refer to [shrinerb.com](https://shrinerb.com)
 
-### Guides on using Shrine with:
-* [[Backgrounding libraries]]
-* [[FineUploader]]
-* [[Authenticating Endpoints]]
-
 ### Guides for adding direct uploads using [Uppy]:
 * [[Adding Direct App Uploads]]
 * [[Adding Direct S3 Uploads]]
 * [[Adding Resumable Uploads]]
 * [[Using Checksums in Direct Uploads]]
+
+### Miscellaneous guides:
+* [[Backgrounding libraries]]
+* [[FineUploader]]
+* [[Authenticating Endpoints]]
+* [[Mounting Endpoints]]
 
 ### Other Resources
 - Demo code: [Roda][roda demo] / [Rails][rails demo]
