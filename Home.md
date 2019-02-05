@@ -9,7 +9,7 @@ For API documentation and guides on using Shrine, refer to [shrinerb.com](https:
 * [[Using Checksums in Direct Uploads]]
 
 ### Miscellaneous guides:
-* [[Backgrounding libraries]]
+* [[Backgrounding Libraries]]
 * [[FineUploader]]
 * [[Authenticating Endpoints]]
 * [[Mounting Endpoints]]
