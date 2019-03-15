@@ -202,9 +202,9 @@ necessary JavaScript and CSS files:
   <head>
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
     <script src="https://unpkg.com/whatwg-fetch@2.0.3/fetch.js"></script>
-    <script src="https://transloadit.edgly.net/releases/uppy/v0.28.0/dist/uppy.min.js"></script>
+    <script src="https://transloadit.edgly.net/releases/uppy/v0.30.0/dist/uppy.min.js"></script>
 
-    <link href="https://transloadit.edgly.net/releases/uppy/v0.28.0/dist/uppy.min.css" rel="stylesheet" />
+    <link href="https://transloadit.edgly.net/releases/uppy/v0.30.0/dist/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -241,7 +241,7 @@ function fileUpload(fileInput) {
     serverUrl: '/', // will call Shrine's presign endpoint on `/s3/params`
   })
 
-  uppy.on('upload-success', function (file, data) {
+  uppy.on('upload-success', function (file, response) {
     // show image preview
     imagePreview.src = URL.createObjectURL(file.data)
 

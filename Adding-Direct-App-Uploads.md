@@ -138,9 +138,9 @@ Now we can setup Uppy to do the direct uploads. First we'll pull in the necessar
 <html>
   <head>
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
-    <script src="https://transloadit.edgly.net/releases/uppy/v0.28.0/dist/uppy.min.js"></script>
+    <script src="https://transloadit.edgly.net/releases/uppy/v0.30.0/dist/uppy.min.js"></script>
 
-    <link href="https://transloadit.edgly.net/releases/uppy/v0.28.0/dist/uppy.min.css" rel="stylesheet" />
+    <link href="https://transloadit.edgly.net/releases/uppy/v0.30.0/dist/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -178,12 +178,12 @@ function fileUpload(fileInput) {
     fieldName: 'file',
   })
 
-  uppy.on('upload-success', function (file, data) {
+  uppy.on('upload-success', function (file, response) {
     // show image preview
     imagePreview.src = URL.createObjectURL(file.data)
 
     // read uploaded file data from the upload endpoint response
-    var uploadedFileData = JSON.stringify(data)
+    var uploadedFileData = JSON.stringify(response.body)
 
     // set hidden field value to the uploaded file data so that it's submitted with the form as the attachment
     var hiddenInput = fileInput.parentNode.querySelector('.upload-hidden')

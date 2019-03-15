@@ -179,9 +179,9 @@ Now we can setup Uppy to asynchronous uploads. First we'll pull in the necessary
 <html>
   <head>
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
-    <script src="https://transloadit.edgly.net/releases/uppy/v0.28.0/dist/uppy.min.js"></script>
+    <script src="https://transloadit.edgly.net/releases/uppy/v0.30.0/dist/uppy.min.js"></script>
 
-    <link href="https://transloadit.edgly.net/releases/uppy/v0.28.0/dist/uppy.min.css" rel="stylesheet" />
+    <link href="https://transloadit.edgly.net/releases/uppy/v0.30.0/dist/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -217,10 +217,10 @@ function fileUpload(fileInput) {
     chunkSize: 5*1024*1024, // required unless tus-ruby-server is running on Goliath
   })
 
-  uppy.on('upload-success', function (file, data) {
+  uppy.on('upload-success', function (file, response) {
     // construct uploaded file data from the tus URL
     var uploadedFileData = JSON.stringify({
-      id: data.url,
+      id: response.uploadURL,
       storage: "cache",
       metadata: {
         filename:  file.name,
