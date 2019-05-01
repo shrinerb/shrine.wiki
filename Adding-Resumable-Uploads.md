@@ -174,14 +174,14 @@ end
 
 Now we can setup Uppy to asynchronous uploads. First we'll pull in the necessary JavaScript and CSS files:
 
-```erb
+```html
 <!DOCTYPE html>
 <html>
   <head>
     <script src="https://unpkg.com/babel-polyfill@6.26.0/dist/polyfill.min.js"></script>
-    <script src="https://transloadit.edgly.net/releases/uppy/v0.30.0/dist/uppy.min.js"></script>
+    <script src="https://transloadit.edgly.net/releases/uppy/v1.0.0/uppy.min.js"></script>
 
-    <link href="https://transloadit.edgly.net/releases/uppy/v0.30.0/dist/uppy.min.css" rel="stylesheet" />
+    <link href="https://transloadit.edgly.net/releases/uppy/v1.0.0/uppy.min.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -209,12 +209,12 @@ function fileUpload(fileInput) {
       target: fileInput.parentNode,
     })
     .use(Uppy.ProgressBar, {
-      target: imagePreview.parentNode,
+      target: fileInput.parentNode,
     })
 
   uppy.use(Uppy.Tus, {
     endpoint: '/files',
-    chunkSize: 5*1024*1024, // required unless tus-ruby-server is running on Goliath
+    chunkSize: 5*1024*1024, // required unless tus-ruby-server is running on Falcon
   })
 
   uppy.on('upload-success', function (file, response) {
