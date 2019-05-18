@@ -1,5 +1,5 @@
 Several Shrine plugins – `upload_endpoint`, `presign_endpoint`,
-`derivation_endpoint`, and `download_endpoint` – come with [Rack] apps, which
+`derivation_endpoint`, and `download_endpoint` – come with Rack apps, which
 can be "mounted" inside your router to handle incoming requests. Since these
 apps are built on top of Rack, they can be used with any Rack-based Ruby web
 framework.
