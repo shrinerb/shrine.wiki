@@ -37,7 +37,7 @@ map "/derivations/image" do
   run ImageUploader.derivation_endpoint
 end
 
-run YourMainApp
+run MyApp
 ```
 
 ## Hanami
@@ -86,4 +86,18 @@ class MyApp < Cuba
     end
   end
 end
+```
+
+## Rack
+
+If your web framework doesn't support mounting Rack applications, you can
+always mount it in your `config.ru`:
+
+```rb
+# config.ru
+map "/derivations/image" do
+  run ImageUploader.derivation_endpoint
+end
+
+run MyApp
 ```
