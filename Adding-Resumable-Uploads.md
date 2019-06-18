@@ -232,9 +232,6 @@ function fileUpload(fileInput) {
     // set hidden field value to the uploaded file data so that it's submitted with the form as the attachment
     var hiddenInput = fileInput.parentNode.querySelector('.upload-hidden')
     hiddenInput.value = uploadedFileData
-
-    // clear file input so JSON is sent to server (and not Http::UploadedFile object)
-    fileInput.value = ""
   })
 
   return uppy
