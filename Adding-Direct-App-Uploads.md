@@ -178,7 +178,6 @@ function fileUpload(fileInput) {
 
   uppy.use(Uppy.XHRUpload, {
     endpoint: '/images/upload', // Shrine's upload endpoint
-    fieldName: 'file',
   })
 
   uppy.on('upload-success', function (file, response) {
