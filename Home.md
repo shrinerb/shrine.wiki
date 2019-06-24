@@ -10,7 +10,6 @@ For API documentation and guides on using Shrine, refer to [shrinerb.com](https:
 
 ### Miscellaneous guides:
 * [[Backgrounding Libraries]]
-* [[Authenticating Endpoints]]
 * [[Mounting Endpoints]]
 
 ### Other Resources
