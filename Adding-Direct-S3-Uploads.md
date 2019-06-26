@@ -283,7 +283,6 @@ If you're dealing with larger files, you can make the uploads resumable by using
 ## See Also
 
 * [[Adding Direct App Uploads]]
-* [[Authenticating Endpoints]]
 * [[Using Checksums in Direct Uploads]]
 * [uppy-s3_multipart]
 

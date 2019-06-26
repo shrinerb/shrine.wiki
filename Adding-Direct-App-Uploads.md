@@ -208,7 +208,6 @@ the upload finishes an image preview will be shown.
 ## See also
 
 * [[Adding Direct S3 Uploads]]
-* [[Authenticating Endpoints]]
 * [[Using Checksums in Direct Uploads]]
 
 [upload endpoint]: https://shrinerb.com/rdoc/classes/Shrine/Plugins/UploadEndpoint.html

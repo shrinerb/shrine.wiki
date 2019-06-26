@@ -250,7 +250,6 @@ interruptions. During the upload a nice progress bar will be displayed.
 
 * [[Adding Direct App Uploads]]
 * [[Adding Direct S3 Uploads]]
-* [[Authenticating Endpoints]]
 * [uppy-s3_multipart]
 
 [tus]: https://tus.io
