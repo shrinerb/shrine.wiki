@@ -5,7 +5,7 @@ NativeScript allows you to use javascript either natively or through a framework
 
    : tns plugin add nativescript-background-http
 
-2. Configure Shrine for Direct Uploads
+2. Configure Shrine for [[https://github.com/shrinerb/shrine/wiki/Adding-Direct-App-Uploads][Direct Uploads]]
 
 3. Find your Direct Upload point
 
