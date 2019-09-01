@@ -47,9 +47,7 @@ module Attachment
     def perform(uploader_class, location, source_storage, mirror_storage)
       uploader_class = Object.const_get(uploader_class)
       uploaded_file = uploader_class.uploaded_file("storage" => source_storage, "id" => location)
-      uploaded_file.download do |file|
-        uploader_class.upload(file, mirror_storage, location: location)
-      end
+      uploader_class.upload(uploaded_file, mirror_storage, location: location)
     end
   end
 end
