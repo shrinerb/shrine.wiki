@@ -102,7 +102,7 @@ table:
 ```rb
 Sequel.migration do
   change do
-    add_column :movies, :video_data, :text
+    add_column :movies, :video_data, :text # or :jsonb
   end
 end
 ```

@@ -108,7 +108,7 @@ table:
 ```rb
 Sequel.migration do
   change do
-    add_column :articles, :cover_photo_data, :text
+    add_column :articles, :cover_photo_data, :text # or :jsonb
   end
 end
 ```
