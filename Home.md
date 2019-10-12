@@ -12,6 +12,11 @@ For API documentation and guides on using Shrine, refer to [shrinerb.com](https:
 * [[Backgrounding Libraries]]
 * [[Mounting Endpoints]]
 
+### Angular guides:
+* [[Uploading through Angular]]
+* [[Uploading through curl]]
+* [[Uploading through NativeScript (Angular)]]
+
 ### Other Resources
 - Demo code: [Roda][roda demo] / [Rails][rails demo]
 - Guides on image processing: [ImageProcessing wiki]
