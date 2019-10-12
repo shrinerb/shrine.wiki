@@ -10,6 +10,7 @@ For API documentation and guides on using Shrine, refer to [shrinerb.com](https:
 
 ### Miscellaneous guides:
 * [[Backgrounding Libraries]]
+* [[Enumerating Attachments]]
 * [[Mounting Endpoints]]
 
 ### Angular guides:
