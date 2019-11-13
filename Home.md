@@ -11,6 +11,7 @@ For API documentation and guides on using Shrine, refer to [shrinerb.com](https:
 ### Miscellaneous guides:
 * [[Backgrounding Libraries]]
 * [[Enumerating Attachments]]
+* [[Dynamic S3 Buckets]]
 * [[Mounting Endpoints]]
 
 ### Angular guides:
