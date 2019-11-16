@@ -280,6 +280,10 @@ and when the upload finishes an image preview will be shown.
 If you're dealing with larger files, you can make the uploads resumable by using the
 [AwsS3Multipart] Uppy plugin instead, with [uppy-s3_multipart] gem on the backend.
 
+### Alternative to Uppy (no javascript)
+If you prefer not to utilize the Uppy library, you are able instead to wire up a direct json form request utilizing the data from the presign endpoint response. Details in the attached article.
+* [no_uppy]
+
 ## See Also
 
 * [[Adding Direct App Uploads]]
@@ -292,3 +296,4 @@ If you're dealing with larger files, you can make the uploads resumable by using
 [uppy-s3_multipart]: https://github.com/janko/uppy-s3_multipart
 [AwsS3Multipart]: https://uppy.io/docs/aws-s3-multipart/
 [Companion]: https://uppy.io/docs/companion
+[no_uppy]:https://dev.to/rob117/how-to-use-rest-clients--native-apps-to-make-shrine-client-uploads-and-s3-work-for-you-no-javascript-just-backend-322h
