@@ -1,4 +1,6 @@
-Shrine requires you to define and call background jobs directly, which means you can integrate Shrine with any backgrounding library:
+Shrine's [`backgrounding`][backgrounding] plugin requires you to define and
+call background jobs directly, which means you can integrate Shrine with any
+backgrounding library:
 
 * [ActiveJob](#activejob)
 * [Sidekiq](#sidekiq)
@@ -20,13 +22,19 @@ Shrine.plugin :backgrounding
 ## ActiveJob
 
 ```rb
-Shrine::Attacher.promote_block { PromoteJob.perform_later(record, name, file_data) }
-Shrine::Attacher.destroy_block { DestroyJob.perform_later(self.class, data) }
+Shrine::Attacher.promote_block do
+  PromoteJob.perform_later(self.class.name, record, name, file_data)
+end
+Shrine::Attacher.destroy_block do
+  DestroyJob.perform_later(self.class.name, data)
+end
 ```
 ```rb
 class PromoteJob < ActiveJob::Base
-  def perform(record, name, file_data)
-    attacher = Shrine::Attacher.retrieve(model: record, name: name, file: file_data)
+  def perform(attacher_class, record, name, file_data)
+    attacher_class = Object.const_get(attacher_class)
+
+    attacher = attacher_class.retrieve(model: record, name: name, file: file_data)
     attacher.atomic_promote
   end
 end
@@ -34,7 +42,9 @@ end
 ```rb
 class DestroyJob < ActiveJob::Base
   def perform(attacher_class, data)
-    attacher = Object.const_get(attacher_class).from_data(data)
+    attacher_class = Object.const_get(attacher_class)
+
+    attacher = attacher_class.from_data(data)
     attacher.destroy
   end
 end
@@ -43,16 +53,22 @@ end
 ## Sidekiq
 
 ```rb
-Shrine::Attacher.promote_block { PromoteJob.perform_async(record.class, record.id, name, file_data) }
-Shrine::Attacher.destroy_block { DestroyJob.perform_async(self.class, data) }
+Shrine::Attacher.promote_block do
+  PromoteJob.perform_async(self.class.name, record.class.name, record.id, name, file_data)
+end
+Shrine::Attacher.destroy_block do
+  DestroyJob.perform_async(self.class.name, data)
+end
 ```
 ```rb
 class PromoteJob
   include Sidekiq::Worker
 
   def perform(record_class, record_id, name, file_data)
-    record   = Object.const_get(record_class).find(record_id)
-    attacher = Shrine::Attacher.retrieve(model: record, name: name, file: file_data)
+    attacher_class = Object.const_get(attacher_class)
+    record         = Object.const_get(record_class).find(record_id)
+
+    attacher = attacher_class.retrieve(model: record, name: name, file: file_data)
     attacher.atomic_promote
   end
 end
@@ -62,7 +78,9 @@ class DestroyJob
   include Sidekiq::Worker
 
   def perform(attacher_class, data)
-    attacher = Object.const_get(attacher_class).from_data(data)
+    attacher_class = Object.const_get(attacher_class)
+
+    attacher = attacher_class.from_data(data)
     attacher.destroy
   end
 end
@@ -71,14 +89,20 @@ end
 ## Resque
 
 ```rb
-Shrine::Attacher.promote_block { Resque.enqueue(PromoteJob, record.class, record.id, name, file_data) }
-Shrine::Attacher.destroy_block { Resque.enqueue(DestroyJob, self.class, data) }
+Shrine::Attacher.promote_block do
+  Resque.enqueue(PromoteJob, self.class.name, record.class.name, record.id, name, file_data)
+end
+Shrine::Attacher.destroy_block do
+  Resque.enqueue(DestroyJob, self.class.name, data)
+end
 ```
 ```rb
 class PromoteJob
-  def self.perform(record_class, record_id, name, file_data)
-    record   = Object.const_get(record_class).find(record_id)
-    attacher = Shrine::Attacher.retrieve(model: record, name: name, file: file_data)
+  def self.perform(attacher_class, record_class, record_id, name, file_data)
+    attacher_class = Object.const_get(attacher_class)
+    record         = Object.const_get(record_class).find(record_id)
+
+    attacher = attacher_class.retrieve(model: record, name: name, file: file_data)
     attacher.atomic_promote
   end
 end
@@ -86,7 +110,9 @@ end
 ```rb
 class DestroyJob
   def self.perform(attacher_class, data)
-    attacher = Object.const_get(attacher_class).from_data(data)
+    attacher_class = Object.const_get(attacher_class)
+
+    attacher = attacher_class.from_data(data)
     attacher.destroy
   end
 end
@@ -95,16 +121,22 @@ end
 ## SuckerPunch
 
 ```rb
-Shrine::Attacher.promote_block { PromoteJob.perform_async(record.class, record.id, name, file_data) }
-Shrine::Attacher.destroy_block { DestroyJob.perform_async(self.class, data) }
+Shrine::Attacher.promote_block do
+  PromoteJob.perform_async(self.class.name, record.class.name, record.id, name, file_data)
+end
+Shrine::Attacher.destroy_block do
+  DestroyJob.perform_async(self.class.name, data)
+end
 ```
 ```rb
 class PromoteJob
   include SuckerPunch::Job
 
-  def perform(record_class, record_id, name, file_data)
-    record   = Object.const_get(record_class).find(record_id)
-    attacher = Shrine::Attacher.retrieve(model: record, name: name, file: file_data)
+  def perform(attacher_class, record_class, record_id, name, file_data)
+    attacher_class = Object.const_get(attacher_class)
+    record         = Object.const_get(record_class).find(record_id)
+
+    attacher = attacher_class.retrieve(model: record, name: name, file: file_data)
     attacher.atomic_promote
   end
 end
@@ -114,7 +146,9 @@ class DestroyJob
   include SuckerPunch::Job
 
   def perform(attacher_class, data)
-    attacher = Object.const_get(attacher_class).from_data(data)
+    attacher_class = Object.const_get(attacher_class)
+
+    attacher = attacher_class.from_data(data)
     attacher.destroy
   end
 end
@@ -123,14 +157,20 @@ end
 ## QueueClassic
 
 ```rb
-Shrine::Attacher.promote_block { QC.enqueue("PromoteJob.perform", record.class, record.id, name, file_data) }
-Shrine::Attacher.destroy_block { QC.enqueue("DestroyJob.perform", self.class, data) }
+Shrine::Attacher.promote_block do
+  QC.enqueue("PromoteJob.perform", self.class.name, record.class.name, record.id, name, file_data)
+end
+Shrine::Attacher.destroy_block do
+  QC.enqueue("DestroyJob.perform", self.class.name, data)
+end
 ```
 ```rb
 class PromoteJob
-  def self.perform(record_class, record_id, name, file_data)
-    record   = Object.const_get(record_class).find(record_id)
-    attacher = Shrine::Attacher.retrieve(model: record, name: name, file: file_data)
+  def self.perform(attacher_class, record_class, record_id, name, file_data)
+    attacher_class = Object.const_get(attacher_class)
+    record         = Object.const_get(record_class).find(record_id)
+
+    attacher = attacher_class.retrieve(model: record, name: name, file: file_data)
     attacher.atomic_promote
   end
 end
@@ -138,7 +178,9 @@ end
 ```rb
 class DestroyJob
   def self.perform(attacher_class, data)
-    attacher = Object.const_get(attacher_class).from_data(data)
+    attacher_class = Object.const_get(attacher_class)
+
+    attacher = attacher_class.from_data(data)
     attacher.destroy
   end
 end
@@ -147,19 +189,35 @@ end
 ## RocketJob
 
 ```rb
-Shrine::Attacher.promote_block { PromoteJob.create!(record_class: record.class, record_id: record.id, name: name, file_data: file_data) }
-Shrine::Attacher.destroy_block { DestroyJob.create!(attacher_class: self.class, data: data) }
+Shrine::Attacher.promote_block do
+  PromoteJob.create!(
+    attacher_class: self.class.name,
+    record_class: record.class.name,
+    record_id: record.id,
+    name: name,
+    file_data: file_data,
+  )
+end
+Shrine::Attacher.destroy_block do
+  DestroyJob.create!(
+    attacher_class: self.class.name,
+    data: data,
+  )
+end
 ```
 ```rb
 class PromoteJob < RocketJob::Job
-  field :record_class, type: String
-  field :record_id,    type: String
-  field :name,         type: String
-  filed :file_data,    type: Hash
+  field :attacher_class, type: String
+  field :record_class,   type: String
+  field :record_id,      type: String
+  field :name,           type: String
+  filed :file_data,      type: Hash
 
   def perform
-    record   = Object.const_get(record_class).find(record_id)
-    attacher = Shrine::Attacher.retrieve(model: record, name: name, file: file_data)
+    attacher_class = Object.const_get(attacher_class)
+    record         = Object.const_get(record_class).find(record_id)
+
+    attacher = attacher_class.retrieve(model: record, name: name, file: file_data)
     attacher.atomic_promote
   end
 end
@@ -170,7 +228,9 @@ class DestroyJob < RocketJob::Job
   field :data,           type: Hash
 
   def perform
-    attacher = Object.const_get(attacher_class).from_data(data)
+    attacher_class = Object.const_get(attacher_class)
+
+    attacher = attacher_class.from_data(data)
     attacher.destroy
   end
 end
@@ -179,14 +239,20 @@ end
 ## Que
 
 ```rb
-Shrine::Attacher.promote_block { PromoteJob.enqueue(record.class, record.id, name, file_data) }
-Shrine::Attacher.destroy_block { DestroyJob.enqueue(self.class, data) }
+Shrine::Attacher.promote_block do
+  PromoteJob.enqueue(self.class.name record.class.name, record.id, name, file_data)
+end
+Shrine::Attacher.destroy_block do
+  DestroyJob.enqueue(self.class.name, data)
+end
 ```
 ```rb
 class PromoteJob < Que::Job
-  def run(record_class, record_id, name, file_data)
-    record   = Object.const_get(record_class).find(record_id)
-    attacher = Shrine::Attacher.retrieve(model: record, name: name, file: file_data)
+  def run(attacher_class, record_class, record_id, name, file_data)
+    attacher_class = Object.const_get(attacher_class)
+    record         = Object.const_get(record_class).find(record_id)
+
+    attacher = attacher_class.retrieve(model: record, name: name, file: file_data)
     attacher.atomic_promote
   end
 end
@@ -194,7 +260,9 @@ end
 ```rb
 class DestroyJob < Que::Job
   def run(attacher_class, data)
-    attacher = Object.const_get(attacher_class).from_data(data)
+    attacher_class = Object.const_get(attacher_class)
+
+    attacher = attacher_class.from_data(data)
     attacher.destroy
   end
 end
@@ -203,35 +271,46 @@ end
 ## Qu
 
 ```rb
-Shrine::Attacher.promote_block { PromoteJob.create(record.class, record.id, name, file_data) }
-Shrine::Attacher.destroy_block { DestroyJob.create(self.class, data) }
+Shrine::Attacher.promote_block do
+  PromoteJob.create(self.class.name, record.class.name, record.id, name, file_data)
+end
+Shrine::Attacher.destroy_block do
+  DestroyJob.create(self.class.name, data)
+end
 ```
 ```rb
 class PromoteJob < Qu::Job
-  extend Dry::Initializer
+  extend Dry::Initializer # dry-initializer gem
 
+  param :attacher_class
   param :record_class
   param :record_id
   param :name
   param :file_data
 
   def perform
-    record   = Object.const_get(record_class).find(record_id)
-    attacher = Shrine::Attacher.retrieve(model: record, name: name, file: file_data)
+    attacher_class = Object.const_get(attacher_class)
+    record         = Object.const_get(record_class).find(record_id)
+
+    attacher = attacher_class.retrieve(model: record, name: name, file: file_data)
     attacher.atomic_promote
   end
 end
 ```
 ```rb
 class DestroyJob < Qu::Job
-  extend Dry::Initializer
+  extend Dry::Initializer # dry-initializer gem
 
   param :attacher_class
   param :data
 
   def perform
-    attacher = Object.const_get(attacher_class).from_data(data)
+    attacher_class = Object.const_get(attacher_class)
+
+    attacher = attacher_class.from_data(data)
     attacher.destroy
   end
 end
 ```
+
+[backgrounding]: https://shrinerb.com/docs/plugins/backgrounding

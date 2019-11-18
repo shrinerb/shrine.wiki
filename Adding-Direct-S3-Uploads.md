@@ -40,7 +40,9 @@ directly from the client. In the AWS S3 Console go to your bucket, click on the
 </CORSConfiguration>
 ```
 
-Replace `https://my-app.com` with the URL to your app (in development you can set this to `*`). Once you've hit "Save", it may take some time for the new CORS settings to be applied.
+Replace `https://my-app.com` with the URL to your app (in development you can
+set this to `*`). Once you've hit "Save", it may take some time for the new
+CORS settings to be applied.
 
 ## Installation
 
@@ -290,10 +292,10 @@ If you prefer not to utilize the Uppy library, you are able instead to wire up a
 * [[Using Checksums in Direct Uploads]]
 * [uppy-s3_multipart]
 
-[presign endpoint]: https://shrinerb.com/rdoc/classes/Shrine/Plugins/PresignEndpoint.html
+[presign endpoint]: https://shrinerb.com/docs/plugins/presign_endpoint
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/dev/walkthrough1.html#walkthrough1-create-bucket
 [Uppy]: https://uppy.io
 [uppy-s3_multipart]: https://github.com/janko/uppy-s3_multipart
 [AwsS3Multipart]: https://uppy.io/docs/aws-s3-multipart/
 [Companion]: https://uppy.io/docs/companion
-[no_uppy]:https://dev.to/rob117/how-to-use-rest-clients--native-apps-to-make-shrine-client-uploads-and-s3-work-for-you-no-javascript-just-backend-322h
+[no_uppy]: https://dev.to/rob117/how-to-use-rest-clients--native-apps-to-make-shrine-client-uploads-and-s3-work-for-you-no-javascript-just-backend-322h

@@ -116,8 +116,8 @@ Shrine.plugin :upload_endpoint
 ```rb
 # For Roda app
 route do |r|
-  r.on "images/upload" do
-    r.run ImageUploader.upload_endpoint(:cache)
+  r.on "upload" do
+    r.run Shrine.upload_endpoint(:cache)
   end
   # ...
 end
@@ -177,7 +177,7 @@ function fileUpload(fileInput) {
     })
 
   uppy.use(Uppy.XHRUpload, {
-    endpoint: '/images/upload', // Shrine's upload endpoint
+    endpoint: '/upload', // Shrine's upload endpoint
   })
 
   uppy.on('upload-success', function (file, response) {
@@ -210,5 +210,5 @@ the upload finishes an image preview will be shown.
 * [[Adding Direct S3 Uploads]]
 * [[Using Checksums in Direct Uploads]]
 
-[upload endpoint]: https://shrinerb.com/rdoc/classes/Shrine/Plugins/UploadEndpoint.html
+[upload endpoint]: https://shrinerb.com/docs/plugins/upload_endpoint
 [Uppy]: https://uppy.io
