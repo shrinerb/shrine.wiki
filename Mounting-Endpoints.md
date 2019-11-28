@@ -22,7 +22,7 @@ In Rails you can use `#mount` in `config/routes.rb`:
 ```rb
 # config/routes.rb
 Rails.application.routes.draw do
-  mount ImageUploader.derivation_endpoint => "derivations/image"
+  mount Shrine.upload_endpoint(:cache) => "/upload"
 end
 ```
 
@@ -33,8 +33,8 @@ Sinatra doesn't offer an dedicated API, but you can still do it in your
 
 ```rb
 # config.ru
-map "/derivations/image" do
-  run ImageUploader.derivation_endpoint
+map "/upload" do
+  run Shrine.upload_enpdoint(:cache)
 end
 
 run MyApp
@@ -46,7 +46,7 @@ In Hanami you can use `#mount` in `config/environment.rb`:
 
 ```rb
 Hanami.configure do
-  mount ImageUploader.derivation_endpoint, at: "/derivations/image"
+  mount Shrine.upload_endpoint(:cache), at: "/upload"
 end
 ```
 
@@ -56,7 +56,7 @@ In Grape you can use `#mount` inside your app:
 
 ```rb
 class MyApp < Grape::API
-  mount Shrine.derivation_endpoint => "/derivations/image"
+  mount Shrine.upload_endpoint(:cache) => "/upload"
 end
 ```
 
@@ -67,8 +67,8 @@ In Roda you can use `#run` inside a routing tree:
 ```rb
 class MyApp < Roda
   route do |r|
-    r.on "derivations/image" do
-      r.run ImageUploader.derivation_endpoint
+    r.on "upload" do
+      r.run Shrine.upload_enpdoint(:cache)
     end
   end
 end
@@ -81,8 +81,8 @@ In Cuba you can use `#run` inside a routing tree:
 ```rb
 class MyApp < Cuba
   define do
-    on "derivations/image" do
-      run ImageUploader.derivation_endpoint
+    on "upload" do
+      run Shrine.upload_endpoint(:cache)
     end
   end
 end
@@ -95,8 +95,8 @@ always mount it in your `config.ru`:
 
 ```rb
 # config.ru
-map "/derivations/image" do
-  run ImageUploader.derivation_endpoint
+map "upload" do
+  run Shrine.upload_endpoint(:cache)
 end
 
 run MyApp
