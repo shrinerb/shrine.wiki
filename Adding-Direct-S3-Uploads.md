@@ -289,7 +289,7 @@ If you prefer not to utilize the Uppy library, you are able instead to wire up a
 ## Restricting Access to Presign Endpoint
 You may want to restrict the access to your presign endpoint to protect your s3 bucket.
 
-One way to do this is to use constraints on your rails route (e.g., example using headers)
+One way to do this (if you are using Rails) is to use constraints on your rails route (e.g., example using headers)
 ```
 Rails.application.routes.draw do
       # need a true statement with the constraint - in this case that a header exists using a lambda  
