@@ -287,7 +287,7 @@ If you prefer not to utilize the Uppy library, you are able instead to wire up a
 * [no_uppy]
 
 ## Restricting Access to Presign Endpoint
-You may want to restrict the access to your presign endpoint to keep a mbad actor from uploading stuff to your s3 bucket.
+You may want to restrict the access to your presign endpoint to protect your s3 bucket.
 
 One way to do this is to use constraints on your rails route (e.g., example using headers)
 ```
