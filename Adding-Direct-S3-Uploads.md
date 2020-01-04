@@ -286,6 +286,20 @@ If you're dealing with larger files, you can make the uploads resumable by using
 If you prefer not to utilize the Uppy library, you are able instead to wire up a direct json form request utilizing the data from the presign endpoint response. Details in the attached article.
 * [no_uppy]
 
+## Restricting Access to Presign Endpoint
+You may want to restrict the access to your presign endpoint to keep a mbad actor from uploading stuff to your s3 bucket.
+
+One way to do this is to use constraints on your rails route (e.g., example using headers)
+```
+Rails.application.routes.draw do
+      # need a true statement with the constraint - in this case that a header exists using a lambda  
+
+      mount Shrine.presign_endpoint(:cache) => "/s3/params", constraints: -> (req) {
+      req.headers["HEADER_THAT_SHOULD_EXIST"]
+    }
+end
+```
+
 ## See Also
 
 * [[Adding Direct App Uploads]]
