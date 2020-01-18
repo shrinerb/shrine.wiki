@@ -12,6 +12,7 @@ libraries. For API documentation and guides on using Shrine, refer to
 * [[Duplicating Files]]
 * [[Dynamic S3 Buckets]]
 * [[Enumerating Attachments]]
+* [[Image Cropping]]
 * [[Mounting Endpoints]]
 
 ### Angular guides:
