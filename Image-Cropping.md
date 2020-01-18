@@ -1,8 +1,7 @@
 This walkthrough shows how to add image cropping functionality to a Rails app.
-It assumes you have direct uploads set up as shown in [[Adding Direct App
-Uploads]].
+It assumes you have direct uploads set up as shown in [[Adding Direct App Uploads]].
 
-## 1) Derivatives
+## 1. Derivatives
 
 We'll be generating thumbnails, so let's add the ImageProcessing gem to the
 Gemfile:
@@ -68,7 +67,7 @@ class PhotosController < ApplicationController
 end
 ```
 
-## 2) Cropping (frontend)
+## 2. Cropping (frontend)
 
 Now we'll give users the ability to crop uploaded images. We will show a crop
 box using [Cropper.js], then on form submit crop points will be sent to the
@@ -133,7 +132,7 @@ import cropbox from 'cropbox'
 // ...
 ```
 
-## 3) Cropping (backend)
+## 3. Cropping (backend)
 
 In our uploader we can now read the crop points from the uploaded file and
 apply cropping before resizing:
@@ -168,7 +167,7 @@ end
 
 Now you should have working image cropping.
 
-## 4) Backgrounding
+## 4. Backgrounding
 
 Let's now move image processing into a background job:
 

@@ -44,7 +44,7 @@ Replace `https://my-app.com` with the URL to your app (in development you can
 set this to `*`). Once you've hit "Save", it may take some time for the new
 CORS settings to be applied.
 
-## 1) Installation
+## 1. Installation
 
 Add Shrine and aws-sdk-s3 to the Gemfile:
 
@@ -57,7 +57,7 @@ gem "aws-sdk-s3", "~> 1.14"
 
 and run `bundle install`.
 
-## 2) Initializer
+## 2. Initializer
 
 Add your S3 credentials to your application:
 
@@ -94,7 +94,7 @@ Shrine.plugin :cached_attachment_data # for retaining cached file on form redisp
 Shrine.plugin :restore_cached_data    # refresh metadata for cached files
 ```
 
-## 3) Migration
+## 3. Migration
 
 Add the `<attachment>_data` text or JSON column to the table to which you want
 to add the attachment:
@@ -115,7 +115,7 @@ end
 
 Run `rails db:migrate` to apply the migration.
 
-## 4) Attachment
+## 4. Attachment
 
 Create an uploader for the types of files you'll be uploading:
 
@@ -138,7 +138,7 @@ class Photo < ApplicationRecord
 end
 ```
 
-## 5) Form
+## 5. Form
 
 In your form you can now add form fields for the attachment attribute, and an
 image tag for the preview:
@@ -188,13 +188,13 @@ end
 
 Now you should have working synchronous file uploads.
 
-## 6) Direct upload
+## 6. Direct upload
 
 We can now add asynchronous direct uploads to the mix. We'll be using [Uppy]
 and its [AwsS3] plugin, which will upload selected files directly to S3 using
 params fetched from Shrine's [presign endpoint].
 
-### 6a) Presign endpoint
+### 6a. Presign endpoint
 
 We'll first configure the `presign_endpoint` plugin and mount it in our routes:
 
@@ -209,7 +209,7 @@ Shrine.plugin :presign_endpoint, presign_options: -> (request) {
   {
     content_disposition:    ContentDisposition.inline(filename), # set download filename
     content_type:           type,                                # set content type (defaults to "application/octet-stream")
-    content_length_range:   0..(10*1024*1024),                   # limit upload size to 10 MB
+    content_length_range:   0..(10*1024*1024.,                   # limit upload size to 10 MB
   }
 }
 ```
@@ -222,7 +222,7 @@ Rails.application.routes.draw do
 end
 ```
 
-### 6b) Uppy
+### 6b. Uppy
 
 Now we can setup Uppy to do the direct uploads. First we'll add the package to
 our bundle (we're assuming you're using [webpacker]):
@@ -356,7 +356,7 @@ end
 ## See Also
 
 * [[Adding Direct App Uploads]]
-* [[Adding Direct Resumable Uploads]]
+* [[Adding Resumable Uploads]]
 * [uppy-s3_multipart]
 * [Demo]
 

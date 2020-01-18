@@ -10,7 +10,7 @@ a Rails app. The flow will go like this:
 NOTE: If you would like to have resumable uploads directly to S3, see the
 [uppy-s3_multipart] gem.
 
-## 1) Installation
+## 1. Installation
 
 Add Shrine, aws-sdk-s3, [tus-ruby-server] and [shrine-tus] to the Gemfile:
 
@@ -25,7 +25,7 @@ gem "shrine-tus", "~> 2.1"
 
 and run `bundle install`.
 
-## 2) Initializer
+## 2. Initializer
 
 Add your S3 credentials to your application:
 
@@ -67,7 +67,7 @@ Shrine.plugin :restore_cached_data    # refresh metadata for cached files
 Notice the additional `:tus` storage, which will be used for downloading files
 from the tus server.
 
-## 3) Migration
+## 3. Migration
 
 Add the `<attachment>_data` text or JSON column to the table to which you want
 to add the attachment:
@@ -88,7 +88,7 @@ end
 
 Run `rails db:migrate` to apply the migration.
 
-## 4) Attachment
+## 4. Attachment
 
 Create an uploader for the types of files you'll be uploading, and configure it
 to use tus storage for cache:
@@ -114,7 +114,7 @@ class Movie < ApplicationRecord
 end
 ```
 
-## 5) Form
+## 5. Form
 
 In your form you can now add form fields for the attachment attribute:
 
@@ -159,13 +159,13 @@ class MoviesController < ApplicationController
 end
 ```
 
-## 6) Direct upload
+## 6. Direct upload
 
 We can now add asynchronous direct uploads to the mix. We'll be using [Uppy]
 and its [Tus] plugin, which will upload selected files to our
 [tus-ruby-server].
 
-### 6a) Tus Server
+### 6a. Tus Server
 
 We'll first create an initializer that configures our tus server to use AWS S3
 storage:
@@ -193,8 +193,7 @@ Rails.application.routes.draw do
 end
 ```
 
-### 6b) Uppy
-
+### 6b. Uppy
 
 Now we can setup Uppy to do the direct uploads. First we'll add the package to
 our bundle (we're assuming you're using [webpacker]):

@@ -7,7 +7,7 @@ will go like this:
 4. Form is submitted instantaneously as it only has to submit the JSON data
 5. JSON data is assigned to the Shrine attachment attribute
 
-## 1) Installation
+## 1. Installation
 
 Add Shrine to the Gemfile:
 
@@ -19,7 +19,7 @@ gem "shrine", "~> 3.0"
 
 and run `bundle install`.
 
-## 2) Initializer
+## 2. Initializer
 
 Create an initializer which configures your storage and loads default plugins:
 
@@ -39,7 +39,7 @@ Shrine.plugin :cached_attachment_data # for retaining cached file on form redisp
 Shrine.plugin :restore_cached_data    # refresh metadata for cached files
 ```
 
-## 3) Migration
+## 3. Migration
 
 Add the `<attachment>_data` text or JSON column to the table to which you want
 to add the attachment:
@@ -60,7 +60,7 @@ end
 
 Run `rails db:migrate` to apply the migration.
 
-## 4) Attachment
+## 4. Attachment
 
 Create an uploader for the types of files you'll be uploading:
 
@@ -83,7 +83,7 @@ class Photo < ApplicationRecord
 end
 ```
 
-## 5) Form
+## 5. Form
 
 In your form you can now add form fields for the attachment attribute, and an
 image tag for the preview:
@@ -133,13 +133,13 @@ end
 
 Now you should have working synchronous file uploads.
 
-## 6) Direct upload
+## 6. Direct upload
 
 We can now add asynchronous direct uploads to the mix. We'll be using [Uppy]
 and its [XHRUpload] plugin, which will upload selected files to Shrine's
 [upload endpoint].
 
-### 6a) Upload endpoint
+### 6a. Upload endpoint
 
 We'll first configure the `upload_enpdoint` plugin and mount it in our routes:
 
@@ -157,7 +157,7 @@ Rails.application.routes.draw do
 end
 ```
 
-### 6b) Uppy
+### 6b. Uppy
 
 Now we can setup Uppy to do the direct uploads. First we'll add the package to
 our bundle (we're assuming you're using [webpacker]):
@@ -268,7 +268,7 @@ directly to S3, accompanied by an image preview and a nice progress bar.
 ## See also
 
 * [[Adding Direct S3 Uploads]]
-* [[Adding Direct Resumable Uploads]]
+* [[Adding Resumable Uploads]]
 * [Demo]
 
 [upload endpoint]: https://shrinerb.com/docs/plugins/upload_endpoint
