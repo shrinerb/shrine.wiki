@@ -219,8 +219,9 @@ class PhotosController < ApplicationController
 end
 ```
 
-We'll fall back to on-the-fly processing while the background job is
-processing:
+We'll add a fallback URL for missing derivatives which uses on-the-fly
+processing, so that the user sees the cropped image while the background job is
+still processing:
 
 ```rb
 # config/initializers/shrine.rb
