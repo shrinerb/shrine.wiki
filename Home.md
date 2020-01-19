@@ -2,20 +2,22 @@ This wiki has additional guides for integrating Shrine with other 3rd-party
 libraries. For API documentation and guides on using Shrine, refer to
 [shrinerb.com]
 
-### Guides for adding direct uploads using [Uppy]:
+### Walkthroughs
 * [[Adding Direct App Uploads]]
 * [[Adding Direct S3 Uploads]]
 * [[Adding Resumable Uploads]]
+* [[Image Cropping]]
 
-### Miscellaneous guides:
-* [[Backgrounding Libraries]]
+### How-to guides
 * [[Duplicating Files]]
 * [[Dynamic S3 Buckets]]
 * [[Enumerating Attachments]]
-* [[Image Cropping]]
+
+### Miscellaneous
+* [[Backgrounding Libraries]]
 * [[Mounting Endpoints]]
 
-### Angular guides:
+### Angular guides
 * [[Uploading through Angular]]
 * [[Uploading through curl]]
 * [[Uploading through NativeScript (Angular)]]
