@@ -30,7 +30,7 @@ directly from the client. In the AWS S3 Console go to your bucket, click on the
     <AllowedHeader>x-amz-date</AllowedHeader>
     <AllowedHeader>x-amz-content-sha256</AllowedHeader>
     <AllowedHeader>content-type</AllowedHeader>
-    <AllowedHeader>ETag</AllowedHeader>
+    <ExposeHeader>ETag</ExposeHeader>
   </CORSRule>
   <CORSRule>
     <AllowedOrigin>*</AllowedOrigin>
