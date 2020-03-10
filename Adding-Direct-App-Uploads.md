@@ -265,7 +265,7 @@ img[src=""] {
 And that's it, now when a file is selected it will be asynchronously uploaded
 directly to S3, accompanied by an image preview and a nice progress bar.
 
-#### What's the difference between `upload_endpoint` and `presigned_endpoint`?
+## What's the difference between `upload_endpoint` and `presigned_endpoint`?
 
 The former uploads files via your app, while the later uploads the files directly to the bucket. If performance is your concern, then opt for the preseigned_enpoint option, but if you want to get something up and running simply, then consider utilising upload_endpoints.
 
