@@ -301,12 +301,15 @@ function fileUpload(fileInput) {
 
 export default fileUpload
 ```
+You may wish to initialize on turbolinks (or turbo) loading: or alternatively, using a stimulus controller:
 
+(A) Initialize on Turbo load
 ```js
 // app/javascript/packs/application.js
 // ...
 import fileUpload from 'fileUpload'
 
+// if you are using turbo, listen on turbo:load instead
 // listen on 'turbolinks:load' instead of 'DOMContentLoaded' if using Turbolinks
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.upload-file').forEach(fileInput => {
@@ -314,6 +317,37 @@ document.addEventListener('DOMContentLoaded', () => {
   })
 })
 ```
+
+(B) Initialize using a Stimulus Controller
+
+
+```js
+// uppy_initializer_controller.js
+import { Controller } from "stimulus";
+
+import { singleFileUpload, multipleFileUpload } from 'fileUpload'
+
+export default class extends Controller {
+  connect(){
+      this.element.querySelectorAll('input[type=file]').forEach(fileInput => {
+      if (fileInput.multiple) {
+        multipleFileUpload(fileInput)
+      } else {
+        singleFileUpload(fileInput)
+      }
+    })    
+  }
+}
+```
+
+But of course you will need the relevant rails code to initialize the stimulus controller:
+
+```erb
+<div data-controller="uppy-initializer">
+   <%= form.file_field :documents, multiple: true %>  <-- or omit the multiple for a single file upload -->
+</div>
+```
+
 
 And add the following CSS:
 
