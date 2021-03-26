@@ -344,7 +344,8 @@ But of course you will need the relevant rails code to initialize the stimulus c
 
 ```erb
 <div data-controller="uppy-initializer">
-   <%= form.file_field :documents, multiple: true %>  <-- or omit the multiple for a single file upload -->
+   <%= form.file_field :image, multiple: true %>  <-- multi-file upload -->
+   <%#= form.file_field :image %>                 <-- single file upload -->
 </div>
 ```
 
