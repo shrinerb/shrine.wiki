@@ -303,7 +303,7 @@ export default fileUpload
 ```
 You may wish to initialize on turbolinks (or turbo) loading: or alternatively, using a stimulus controller:
 
-(A) Initialize on Turbo load
+#### (A) Initialize on Turbo load
 ```js
 // app/javascript/packs/application.js
 // ...
@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 ```
 
-(B) Initialize using a Stimulus Controller
+#### (B) Initialize using a Stimulus Controller
 
 
 ```js
@@ -340,7 +340,7 @@ export default class extends Controller {
 }
 ```
 
-But of course you will need the relevant rails code to initialize the stimulus controller:
+But of course you will need the relevant ruby helper methods code to initialize the stimulus controller (this is an example taken from Rails):
 
 ```erb
 <div data-controller="uppy-initializer">
