@@ -377,14 +377,28 @@ to your app, accompanied by an image preview and a nice progress bar.
 ## Restricting Access to Presign Endpoint
 You may want to restrict the access to your presign endpoint to protect your s3 bucket.
 
-One way to do this (if you are using Rails) is to use constraints on your rails route (e.g., example using headers)
-```
+One way to do this (if you are using Rails) is to use constraints on your rails route (e.g., example using headers, or via plain ol' ruby):
+
+```rb
 Rails.application.routes.draw do
       # need a true statement with the constraint - in this case that a header exists using a lambda  
-
       mount Shrine.presign_endpoint(:cache) => "/s3/params", constraints: -> (req) {
       req.headers["HEADER_THAT_SHOULD_EXIST"]
     }
+
+      # or you can use a ruby class
+      mount Shrine.presign_endpoint(:cache), :constraints => AdminConstraint.new # only admins should get access
+
+      # or you can route requests to a separate controller where you can return whatever rack response you design
+end
+
+## ./app/lib/admin_constrain.rb
+class AdminConstraint
+  def matches?(request)
+    return false unless request.session[:user_id]
+    user = User.find request.session[:user_id]
+    user && user.site_admin? # only logged in admin users should be able to upload
+  end
 end
 ```
 
