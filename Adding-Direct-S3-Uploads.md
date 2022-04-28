@@ -392,7 +392,7 @@ Rails.application.routes.draw do
       # or you can route requests to a separate controller where you can return whatever rack response you design
 end
 
-## ./app/lib/admin_constrain.rb
+## ./app/lib/admin_constraint.rb
 class AdminConstraint
   def matches?(request)
     return false unless request.session[:user_id]
