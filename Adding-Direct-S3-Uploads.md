@@ -320,33 +320,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
 #### (B) Initialize using a Stimulus Controller
 
+* [Multiple Upload Controller](https://github.com/erikdahlstrand/shrine-rails-example/blob/master/app/javascript/src/controllers/multiple_upload_controller.js)
+* [Single Upload Controller](https://github.com/erikdahlstrand/shrine-rails-example/blob/master/app/javascript/src/controllers/single_upload_controller.js)
 
-```js
-// uppy_initializer_controller.js
-import { Controller } from "stimulus";
 
-import { singleFileUpload, multipleFileUpload } from 'fileUpload'
-
-export default class extends Controller {
-  connect(){
-      this.element.querySelectorAll('input[type=file]').forEach(fileInput => {
-      if (fileInput.multiple) {
-        multipleFileUpload(fileInput)
-      } else {
-        singleFileUpload(fileInput)
-      }
-    })    
-  }
-}
-```
 
 But of course you will need the relevant ruby helper methods code to initialize the stimulus controller (this is an example taken from Rails):
 
 ```erb
-<div data-controller="uppy-initializer">
-   <%= form.file_field :image, multiple: true %>  <-- multi-file upload -->
-   <%#= form.file_field :image %>                 <-- single file upload -->
+<div class="mb-3" data-controller="multiple-upload" data-multiple-upload-types-value="<%= ImageUploader::ALLOWED_TYPES.to_json %>" data-multiple-upload-server-value="<%= upload_server %>">
+      <!-- will be replaced by Uppy -->
+      <%= f.label :photos, "Select photos", class: "form-label" %>
+      <%= f.file_field :photos,
+        multiple: true,
+        class: "form-control",
+        data: { multiple_upload_target: "input" } %>
 </div>
+
+# Or for single uploads:
+
+  <div data-controller="single-upload" data-single-upload-types-value="<%= ImageUploader::ALLOWED_TYPES.to_json %>" data-single-upload-server-value="<%= upload_server %>">
+    <div class="mb-3">
+      <%= f.label :cover_photo, class: "form-label" %>
+
+      <!-- for storing cover photo uploaded file data -->
+      <%= f.hidden_field :cover_photo,
+        value: @album.cached_cover_photo_data,
+        data: { single_upload_target: "result" },
+        id: nil %>
+
+      <!-- will be replaced by Uppy -->
+      <%= f.file_field :cover_photo,
+        class: "form-control",
+        data: { single_upload_target: "input" } %>
+    </div>
+
+    <div class="d-inline-block mt-1 mb-3">
+      <!-- static link to the thumbnail generated on attachment -->
+      <%= image_tag @album.cover_photo_url(:medium).to_s,
+        width: 300,
+        class: "img-thumbnail file-upload-preview",
+        data: { single_upload_target: "preview" } %>
+    </div>
+  </div>
 ```
 
 
