@@ -65,44 +65,55 @@ end
 ```
 
 The above setup allows you to pass the MD5 hash via the `checksum` query parameter in
-the request to the presign endpoint. With [Uppy] it could look like this:
+the request to the presign endpoint. Add this to the [AwsS3] plugin config from
+[[Adding Direct S3 Uploads]]:
 
 ```js
-Uppy.Core({
-    // ...
-  })
-  .use(Uppy.AwsS3, {
+import { Uppy, AwsS3 } from 'uppy'
+
+new Uppy({ /* ... */ })
+  .use(AwsS3, {
+    endpoint: '/',
+    shouldUseMultipart: false,
     getUploadParameters: function (file) {
       return fileMD5(file.data)
-        .then(function (hash) { return fetch('/presign?filename='+ file.name + '&checksum=' + hash) })
+        .then(function (hash) {
+          const query = new URLSearchParams({ filename: file.name, type: file.type, checksum: hash })
+          return fetch('/s3/params?' + query)
+        })
         .then(function (response) { return response.json() })
     }
   })
-  // ...
-  .run()
 ```
 
 ## Upload endpoint
 
 When uploading the file directly to your app using the `upload_endpoint` Shrine plugin,
 you can also use checksums, as the upload endpoint automatically detects the `Content-MD5`
-header. With [Uppy] it could look like this:
+header. Add this to the [XHRUpload] plugin config from
+[[Adding Direct App Uploads]]. Since the checksum has to be computed per
+file, we calculate it when the file is added and merge it into that file's
+own upload headers, rather than the plugin's shared `headers` option:
 
 ```js
-fileMD5(file).then(function (hash) { 
-  Uppy.Core({
-      // ...
+import { Uppy, XHRUpload } from 'uppy'
+
+const uppy = new Uppy({ /* ... */ })
+  .use(XHRUpload, {
+    endpoint: '/upload', // Shrine's upload endpoint
+    fieldName: 'file',
+    headers: {
+      'X-CSRF-Token': document.querySelector('meta[name=_csrf]').content,
+    },
+  })
+
+// `file.xhrUpload.headers` is merged into the request Uppy sends for that file
+uppy.on('file-added', (file) => {
+  fileMD5(file.data).then(function (hash) {
+    uppy.setFileState(file.id, {
+      xhrUpload: { ...file.xhrUpload, headers: { 'Content-MD5': hash } },
     })
-    .use(Uppy.XHRUpload, {
-      endpoint: '/upload', // Shrine's upload endpoint
-      fieldName: 'file',
-      headers: {
-        'Content-MD5': hash,
-        'X-CSRF-Token': document.querySelector('meta[name=_csrf]').content,
-      }
-    })
-    // ...
-    .run()
+  })
 })
 ```
 
@@ -111,3 +122,5 @@ fileMD5(file).then(function (hash) {
 [AWS S3]: https://shrinerb.com/rdoc/classes/Shrine/Storage/S3.html
 [Google Cloud]: https://github.com/renchap/shrine-google_cloud_storage
 [Uppy]: https://uppy.io
+[AwsS3]: https://uppy.io/docs/aws-s3/
+[XHRUpload]: https://uppy.io/docs/xhr-upload/

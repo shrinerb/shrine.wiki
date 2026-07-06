@@ -159,11 +159,15 @@ end
 
 ### 6b. Uppy
 
-Now we can setup Uppy to do the direct uploads. First we'll add the package to
-our bundle (we're assuming you're using [webpacker]):
+Now we can setup Uppy to do the direct uploads. First we'll add the package to our bundle (we're assuming you're using Vite/esbuild/webpack, but it also works with import maps):
 
 ```sh
 $ yarn add uppy
+# or: npm install uppy
+```
+```js
+// app/javascript/application.js (or your bundler's entry point)
+import 'uppy/dist/uppy.min.css'
 ```
 
 Now we can setup direct uploads, where selected files will go to Shrine's
@@ -173,43 +177,36 @@ field:
 ```js
 // app/javascript/fileUpload.js
 
-import 'uppy/dist/uppy.min.css'
-
-import {
-  Core,
-  FileInput,
-  Informer,
-  ProgressBar,
-  ThumbnailGenerator,
-  XHRUpload,
-} from 'uppy'
+import { Uppy, StatusBar, ThumbnailGenerator, XHRUpload } from 'uppy'
 
 function fileUpload(fileInput) {
   const hiddenInput = document.querySelector('.upload-data'),
-        imagePreview = document.querySelector('.upload-preview img'),
-        formGroup = fileInput.parentNode
+        imagePreview = document.querySelector('.upload-preview img')
 
-  // remove our file input in favour of Uppy's
-  formGroup.removeChild(fileInput)
-
-  const uppy = Core({
+  const uppy = new Uppy({
       autoProceed: true,
     })
-    .use(FileInput, {
-      target: formGroup,
-    })
-    .use(Informer, {
-      target: formGroup,
-    })
-    .use(ProgressBar, {
+    .use(StatusBar, {
       target: imagePreview.parentNode,
+      hideUploadButton: true, // not needed since autoProceed is enabled
     })
     .use(ThumbnailGenerator, {
-      thumbnailHeight: 600,
+      thumbnailWidth: 600,
     })
     .use(XHRUpload, {
       endpoint: '/upload', // path to the upload endpoint
     })
+
+  fileInput.addEventListener('change', (event) => {
+    Array.from(event.target.files).forEach((file) => {
+      try {
+        uppy.addFile(file)
+      } catch (error) {
+        if (!error.isRestriction) throw error // ignore `restrictions` rejections
+      }
+    })
+    event.target.value = null // allow selecting the same file again
+  })
 
   uppy.on('thumbnail:generated', (file, preview) => {
     // show image preview while the file is being uploaded
@@ -229,17 +226,21 @@ function fileUpload(fileInput) {
 export default fileUpload
 ```
 ```js
-// app/javascript/packs/application.js
+// app/javascript/application.js
 // ...
 import fileUpload from 'fileUpload'
 
-// listen on 'turbolinks:load' instead of 'DOMContentLoaded' if using Turbolinks
+// listen on 'turbo:load' instead of 'DOMContentLoaded' if using Turbo
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.upload-file').forEach(fileInput => {
     fileUpload(fileInput)
   })
 })
 ```
+
+Note that `fileInput` can have the `multiple` attribute — the `change`
+handler above already loops over all selected files, so the same function
+works for both single and multiple file inputs.
 
 And add the following CSS:
 
@@ -263,7 +264,7 @@ img[src=""] {
 ```
 
 And that's it, now when a file is selected it will be asynchronously uploaded
-directly to S3, accompanied by an image preview and a nice progress bar.
+to your app, accompanied by an image preview and a nice progress bar.
 
 ## See also
 
@@ -273,6 +274,5 @@ directly to S3, accompanied by an image preview and a nice progress bar.
 
 [upload endpoint]: https://shrinerb.com/docs/plugins/upload_endpoint
 [Uppy]: https://uppy.io
-[webpacker]: https://github.com/rails/webpacker
 [XHRUpload]: https://uppy.io/docs/xhr-upload/
 [Demo]: https://github.com/erikdahlstrand/shrine-rails-example

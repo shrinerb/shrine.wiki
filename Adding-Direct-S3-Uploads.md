@@ -224,11 +224,15 @@ end
 
 ### 6b. Uppy
 
-Now we can setup Uppy to do the direct uploads. First we'll add the package to
-our bundle (we're assuming you're using [webpacker]):
+Now we can setup Uppy to do the direct uploads. First we'll add the package to our bundle (we're assuming you're Vite/esbuild/webpack, but it also works with import maps):
 
 ```sh
 $ yarn add uppy
+# or: npm install uppy
+```
+```js
+// app/javascript/application.js (or your bundler's entry point)
+import 'uppy/dist/uppy.min.css'
 ```
 
 Now we can setup direct uploads to S3, where upload params request will be
@@ -238,43 +242,37 @@ the hidden attachment field:
 ```js
 // app/javascript/fileUpload.js
 
-import 'uppy/dist/uppy.min.css'
-
-import {
-  Core,
-  FileInput,
-  Informer,
-  ProgressBar,
-  ThumbnailGenerator,
-  AwsS3,
-} from 'uppy'
+import { Uppy, StatusBar, ThumbnailGenerator, AwsS3 } from 'uppy'
 
 function fileUpload(fileInput) {
   const hiddenInput = document.querySelector('.upload-data'),
-        imagePreview = document.querySelector('.upload-preview img'),
-        formGroup = fileInput.parentNode
+        imagePreview = document.querySelector('.upload-preview img')
 
-  // remove our file input in favour of Uppy's
-  formGroup.removeChild(fileInput)
-
-  const uppy = Core({
+  const uppy = new Uppy({
       autoProceed: true,
     })
-    .use(FileInput, {
-      target: formGroup,
-    })
-    .use(Informer, {
-      target: formGroup,
-    })
-    .use(ProgressBar, {
+    .use(StatusBar, {
       target: imagePreview.parentNode,
+      hideUploadButton: true, // not needed since autoProceed is enabled
     })
     .use(ThumbnailGenerator, {
       thumbnailWidth: 600,
     })
     .use(AwsS3, {
-      companionUrl: '/', // will call the presign endpoint on `/s3/params`
+      endpoint: '/', // will call the presign endpoint on `/s3/params`
+      shouldUseMultipart: false,
     })
+
+  fileInput.addEventListener('change', (event) => {
+    Array.from(event.target.files).forEach((file) => {
+      try {
+        uppy.addFile(file)
+      } catch (error) {
+        if (!error.isRestriction) throw error // ignore `restrictions` rejections
+      }
+    })
+    event.target.value = null // allow selecting the same file again
+  })
 
   uppy.on('thumbnail:generated', (file, preview) => {
     // show preview of the image using URL from thumbnail generator
@@ -284,7 +282,7 @@ function fileUpload(fileInput) {
   uppy.on('upload-success', (file, response) => {
     // construct uploaded file data in the format that Shrine expects
     const uploadedFileData = {
-      id: file.meta['key'].match(/^cache\/(.+)/)[1], // object key without prefix
+      id: file.s3Multipart.key.match(/^cache\/(.+)/)[1], // object key without prefix
       storage: 'cache',
       metadata: {
         size: file.size,
@@ -301,11 +299,19 @@ function fileUpload(fileInput) {
 
 export default fileUpload
 ```
-You may wish to initialize on turbolinks (or turbo) loading: or alternatively, using a stimulus controller:
+
+Note that `fileInput` can have the `multiple` attribute — the `change`
+handler above already loops over all selected files, so the same function
+works for both single and multiple file inputs. If you'd rather have a
+richer multi-file UI (progress list, drag & drop, retry), swap `StatusBar`
+for the [Dashboard] plugin.
+
+You may wish to initialize on Turbo loading, or alternatively
+using a Stimulus controller:
 
 #### (A) Initialize on Turbo load
 ```js
-// app/javascript/packs/application.js
+// app/javascript/application.js
 // ...
 import fileUpload from 'fileUpload'
 
@@ -384,8 +390,8 @@ end
 
 [presign endpoint]: https://shrinerb.com/docs/plugins/presign_endpoint
 [bucket creation]: https://docs.aws.amazon.com/AmazonS3/latest/user-guide/create-bucket.html
-[webpacker]: https://github.com/rails/webpacker
 [Uppy]: https://uppy.io
 [AwsS3]: https://uppy.io/docs/aws-s3/
+[Dashboard]: https://uppy.io/docs/dashboard/
 [uppy-s3_multipart]: https://github.com/janko/uppy-s3_multipart
 [Demo]: https://github.com/erikdahlstrand/shrine-rails-example

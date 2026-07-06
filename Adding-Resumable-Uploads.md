@@ -195,11 +195,15 @@ end
 
 ### 6b. Uppy
 
-Now we can setup Uppy to do the direct uploads. First we'll add the package to
-our bundle (we're assuming you're using [webpacker]):
+Now we can setup Uppy to do the direct uploads. First we'll add the package to our bundle (we're assuming you're Vite/esbuild/webpack, but it also works with import maps):
 
 ```sh
 $ yarn add uppy
+# or: npm install uppy
+```
+```js
+// app/javascript/application.js (or your bundler's entry point)
+import 'uppy/dist/uppy.min.css'
 ```
 
 Now we can setup direct uploads, where selected files will go to Shrine's tus
@@ -208,40 +212,34 @@ server, and upload result will be written to the hidden attachment field:
 ```js
 // app/javascript/fileUpload.js
 
-import 'uppy/dist/uppy.min.css'
-
-import {
-  Core,
-  FileInput,
-  Informer,
-  ProgressBar,
-  Tus,
-} from 'uppy'
+import { Uppy, StatusBar, Tus } from 'uppy'
 
 function fileUpload(fileInput) {
   const hiddenInput = document.querySelector('.upload-data'),
-        uploadPreview = document.querySelector('.upload-preview'),
-        formGroup = fileInput.parentNode
+        uploadPreview = document.querySelector('.upload-preview')
 
-  // remove our file input in favour of Uppy's
-  formGroup.removeChild(fileInput)
-
-  const uppy = Core({
+  const uppy = new Uppy({
       autoProceed: true,
     })
-    .use(FileInput, {
-      target: formGroup,
-    })
-    .use(Informer, {
-      target: formGroup,
-    })
-    .use(ProgressBar, {
+    .use(StatusBar, {
       target: uploadPreview,
+      hideUploadButton: true, // not needed since autoProceed is enabled
     })
     .use(Tus, {
       endpoint: '/files',     // path to our tus server
       chunkSize: 5*1024*1024, // required unless tus-ruby-server is running on Falcon
     })
+
+  fileInput.addEventListener('change', (event) => {
+    Array.from(event.target.files).forEach((file) => {
+      try {
+        uppy.addFile(file)
+      } catch (error) {
+        if (!error.isRestriction) throw error // ignore `restrictions` rejections
+      }
+    })
+    event.target.value = null // allow selecting the same file again
+  })
 
   uppy.on('upload-success', (file, response) => {
     // show information about the uploaded file
@@ -267,11 +265,11 @@ function fileUpload(fileInput) {
 export default fileUpload
 ```
 ```js
-// app/javascript/packs/application.js
+// app/javascript/application.js
 // ...
 import fileUpload from 'fileUpload'
 
-// listen on 'turbolinks:load' instead of 'DOMContentLoaded' if using Turbolinks
+// listen on 'turbo:load' instead of 'DOMContentLoaded' if using Turbo
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.upload-file').forEach(fileInput => {
     fileUpload(fileInput)
@@ -294,5 +292,6 @@ resumed in case of any interruptions.
 [shrine-tus]: https://github.com/shrinerb/shrine-tus
 [tus-ruby-server]: https://github.com/janko/tus-ruby-server
 [Uppy]: https://uppy.io
+[Tus]: https://uppy.io/docs/tus/
 [uppy-s3_multipart]: https://github.com/janko/uppy-s3_multipart
 [Demo]: https://github.com/shrinerb/shrine-tus-demo/
