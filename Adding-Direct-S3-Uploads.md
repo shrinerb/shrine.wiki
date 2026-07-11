@@ -224,7 +224,7 @@ end
 
 ### 6b. Uppy
 
-Now we can setup Uppy to do the direct uploads. First we'll add the package to our bundle (we're assuming you're Vite/esbuild/webpack, but it also works with import maps):
+Now we can setup Uppy to do the direct uploads. First we'll add the package to our bundle (we're assuming you're using Vite/esbuild/webpack, but it also works with import maps):
 
 ```sh
 $ yarn add uppy
